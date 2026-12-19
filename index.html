@@ -1486,6 +1486,17 @@
   .anot-item.feita .anot-info b,.anot-item.feita .anot-val{text-decoration:line-through;color:var(--ink-soft);}
   .anot-item.feita{opacity:.7;}
   .anot-sep{margin:14px 4px 2px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);}
+
+  .anot-ed{width:28px;height:28px;border-radius:50%;border:none;background:var(--paper);color:var(--hero-a);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
+  .anot-ed svg{width:14px;height:14px;}
+  .anot-edit{background:var(--paper);border-radius:16px;padding:10px;margin:8px 0;display:flex;flex-direction:column;gap:8px;animation:abrirSuave .3s ease both;}
+  .anot-edit input[type=text]{width:100%;border:1.5px solid transparent;background:var(--white);color:var(--ink);border-radius:13px;padding:11px 13px;font-family:inherit;font-size:14px;}
+  .anot-edit input:focus{outline:none;border-color:var(--accent);}
+  .anot-edit .anot-valor input{border:none !important;background:transparent !important;padding:11px 0 !important;font-weight:600;}
+  .anot-edit-bt{display:flex;gap:8px;}
+  .anot-edit-bt button{flex:1;height:40px;border-radius:13px;border:none;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;}
+  .ae-cancelar{background:var(--white);color:var(--ink-soft);}
+  .ae-salvar{color:#fff;background:linear-gradient(145deg,var(--hero-a),var(--hero-b));}
 </style>
 </head>
 <body>
@@ -4665,6 +4676,7 @@
     mostrar();
   })();
   // ---------- anotações de contas futuras ----------
+  let anotEditando=null;
   function renderAnotacoes(){
     const lista=document.getElementById('anotLista'); if(!lista) return;
     const itens=estado.anotacoes||[];
@@ -4672,7 +4684,9 @@
     const pend=itens.filter(a=>!a.feita), feitas=itens.filter(a=>a.feita);
     const total=pend.reduce((t,a)=>t+(Number(a.valor)||0),0);
     const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-    const linha=a=>'<div class="anot-item'+(a.feita?' feita':'')+'"><button type="button" class="anot-check" data-anot-check="'+esc(a.id)+'" aria-label="'+(a.feita?'Desmarcar':'Marcar como concluída')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="anot-info"><b>'+esc(a.nome)+'</b>'+(a.quando?'<small>'+esc(a.quando)+'</small>':'')+'</div><span class="anot-val">'+formatarMoeda(a.valor)+'</span><button type="button" class="anot-del" data-anot-del="'+esc(a.id)+'" aria-label="Remover">✕</button></div>';
+    const linhaEdit=a=>'<div class="anot-edit" data-anot-edit-box="'+esc(a.id)+'"><input type="text" class="ae-nome" maxlength="60" value="'+esc(a.nome).replace(/"/g,'')+'" placeholder="Nome da conta"><div class="anot-linha2"><div class="anot-valor"><span>R$</span><input type="text" class="ae-valor" inputmode="decimal" value="'+formatarValorInput(a.valor)+'"></div><input type="text" class="anot-quando ae-quando" maxlength="30" value="'+esc(a.quando).replace(/"/g,'')+'" placeholder="Mês (opcional)"></div><div class="anot-edit-bt"><button type="button" class="ae-cancelar" data-anot-cancel>Cancelar</button><button type="button" class="ae-salvar" data-anot-salvar="'+esc(a.id)+'">Salvar</button></div></div>';
+    const linhaBase=a=>'<div class="anot-item'+(a.feita?' feita':'')+'"><button type="button" class="anot-check" data-anot-check="'+esc(a.id)+'" aria-label="'+(a.feita?'Desmarcar':'Marcar como concluída')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="anot-info"><b>'+esc(a.nome)+'</b>'+(a.quando?'<small>'+esc(a.quando)+'</small>':'')+'</div><span class="anot-val">'+formatarMoeda(a.valor)+'</span><button type="button" class="anot-ed" data-anot-ed="'+esc(a.id)+'" aria-label="Editar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button><button type="button" class="anot-del" data-anot-del="'+esc(a.id)+'" aria-label="Remover">✕</button></div>';
+    const linha=a=> a.id===anotEditando ? linhaEdit(a) : linhaBase(a);
     lista.innerHTML='<div class="anot-total"><span>Falta encaixar</span><strong>'+formatarMoeda(total)+'</strong></div>'+pend.map(linha).join('')+
       (feitas.length?'<p class="anot-sep">Concluídas</p>'+feitas.map(linha).join(''):'');
   }
@@ -4690,7 +4704,21 @@
     add.addEventListener('click',adicionar);
     [nome,val,quando].forEach(i=>i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); adicionar(); } }));
     val.addEventListener('input',e=>{ e.target.value=saneandoDigitacaoMoeda(e.target.value); });
+    const listaEl=document.getElementById('anotLista');
+    listaEl.addEventListener('input',e=>{ if(e.target.classList.contains('ae-valor')) e.target.value=saneandoDigitacaoMoeda(e.target.value); });
+    listaEl.addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target.closest('.anot-edit')){ e.preventDefault(); e.target.closest('.anot-edit').querySelector('[data-anot-salvar]').click(); } else if(e.key==='Escape'){ anotEditando=null; renderAnotacoes(); } });
+    listaEl.addEventListener('focusin',e=>{ if(e.target.classList.contains('ae-valor')) setTimeout(()=>e.target.select(),0); });
     document.getElementById('anotLista').addEventListener('click',e=>{
+      const ed=e.target.closest('[data-anot-ed]');
+      if(ed){ anotEditando=ed.dataset.anotEd; renderAnotacoes(); const i=document.querySelector('.ae-nome'); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } return; }
+      if(e.target.closest('[data-anot-cancel]')){ anotEditando=null; renderAnotacoes(); return; }
+      const sv=e.target.closest('[data-anot-salvar]');
+      if(sv){
+        const box=sv.closest('.anot-edit'), x=(estado.anotacoes||[]).find(i=>i.id===sv.dataset.anotSalvar);
+        const n=box.querySelector('.ae-nome').value.trim(); if(!n){ box.querySelector('.ae-nome').focus(); return; }
+        if(x){ x.nome=n; x.valor=paraNumero(box.querySelector('.ae-valor').value); x.quando=box.querySelector('.ae-quando').value.trim(); }
+        anotEditando=null; renderAnotacoes(); salvar(); return;
+      }
       const ck=e.target.closest('[data-anot-check]');
       if(ck){ const x=(estado.anotacoes||[]).find(i=>i.id===ck.dataset.anotCheck); if(x){ x.feita=!x.feita; renderAnotacoes(); salvar(); } return; }
       const b=e.target.closest('[data-anot-del]'); if(!b) return;
