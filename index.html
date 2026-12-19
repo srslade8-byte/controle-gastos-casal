@@ -1457,6 +1457,35 @@
   .calc-fab{touch-action:none;user-select:none;-webkit-user-select:none;}
   .calc-fab.arrastando-calc{transform:scale(1.12);opacity:1;transition:none;box-shadow:0 18px 30px -10px var(--hero-a);}
   .calc-expr.previa{color:var(--hero-a);font-weight:600;}
+
+  .anot-form{background:var(--paper);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;}
+  .anot-form input[type=text]{width:100%;border:1.5px solid transparent;background:var(--white);color:var(--ink);border-radius:13px;padding:11px 13px;font-family:inherit;font-size:14px;}
+  .anot-form input:focus{outline:none;border-color:var(--accent);}
+  .anot-linha2{display:flex;gap:8px;align-items:center;}
+  .anot-valor{display:flex;align-items:center;gap:6px;background:var(--white);border-radius:13px;padding:0 12px;flex:0 0 118px;}
+  .anot-valor span{color:var(--ink-soft);font-size:13px;font-weight:600;}
+  .anot-valor input{border:none !important;background:transparent !important;padding:11px 0 !important;font-weight:600;min-width:0;}
+  .anot-quando{flex:1;min-width:0;}
+  .anot-add{flex:0 0 40px;height:40px;border-radius:50%;border:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;background:linear-gradient(145deg,var(--hero-a),var(--hero-b));box-shadow:0 8px 16px -8px var(--hero-a);transition:transform .3s cubic-bezier(.34,1.4,.5,1);}
+  .anot-add:active{transform:scale(.88);}
+  .anot-add svg{width:17px;height:17px;}
+  .anot-total{display:flex;justify-content:space-between;align-items:center;margin:12px 4px 4px;font-size:12px;font-weight:600;color:var(--ink-soft);}
+  .anot-total strong{font-family:'Poppins',sans-serif;font-size:15px;color:var(--ink);}
+  .anot-item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);animation:abrirSuave .35s ease both;}
+  .anot-item:last-child{border-bottom:none;}
+  .anot-info{flex:1;min-width:0;}
+  .anot-info b{display:block;font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .anot-info small{display:block;font-size:11.5px;color:var(--hero-a);font-weight:600;margin-top:1px;}
+  .anot-val{font-family:'Poppins',sans-serif;font-weight:600;font-size:14px;color:var(--ink);white-space:nowrap;}
+  .anot-del{width:28px;height:28px;border-radius:50%;border:none;background:var(--paper);color:var(--ink-soft);cursor:pointer;font-size:14px;line-height:1;padding:0;}
+  .anot-vazio{text-align:center;color:var(--ink-soft);font-size:12.5px;padding:14px 6px 4px;}
+
+  .anot-check{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:transparent;color:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s cubic-bezier(.34,1.4,.5,1);}
+  .anot-check svg{width:14px;height:14px;}
+  .anot-item.feita .anot-check{background:linear-gradient(145deg,var(--hero-a),var(--hero-b));border-color:transparent;color:#fff;}
+  .anot-item.feita .anot-info b,.anot-item.feita .anot-val{text-decoration:line-through;color:var(--ink-soft);}
+  .anot-item.feita{opacity:.7;}
+  .anot-sep{margin:14px 4px 2px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);}
 </style>
 </head>
 <body>
@@ -1663,6 +1692,24 @@
           
         </div>
         <div id="areaMetasResumo"></div>
+      </section>
+
+      <section class="card" data-card-id="anotacoes">
+        <div class="card-cabecalho">
+          <div>
+            <p class="card-titulo">Anotações</p>
+            <p class="card-sub">Contas futuras pra lembrar. Não entram em nenhum mês.</p>
+          </div>
+        </div>
+        <div class="anot-form">
+          <input type="text" id="anotNome" placeholder="Nome da conta" maxlength="60" autocomplete="off">
+          <div class="anot-linha2">
+            <div class="anot-valor"><span>R$</span><input type="text" id="anotValor" inputmode="decimal" placeholder="0,00"></div>
+            <input type="text" id="anotQuando" class="anot-quando" placeholder="Mês (opcional)" maxlength="30" autocomplete="off">
+            <button type="button" id="anotAdd" class="anot-add" aria-label="Adicionar anotação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+          </div>
+        </div>
+        <div id="anotLista"></div>
       </section>
 
       <section class="card" data-card-id="ano">
@@ -1941,7 +1988,8 @@
       mesAtual: mesInicial,
       meses: meses,
       metas: [],
-      layoutResumo: ["renda","entradas","comparativo","categorias","metas","ano","meses"],
+      layoutResumo: ["renda","entradas","comparativo","categorias","metas","anotacoes","ano","meses"],
+      anotacoes: [],
       paleta: "original",
       historicoBackup: [],
       atividades: [],
@@ -2449,6 +2497,9 @@
     });
     if(!obj.layoutResumo) obj.layoutResumo = ["renda","entradas","comparativo","categorias","metas","ano","meses"];
     if(!obj.layoutResumo.includes("entradas")) obj.layoutResumo.splice(1,0,"entradas");
+    if(!Array.isArray(obj.anotacoes)) obj.anotacoes = [];
+    obj.anotacoes = obj.anotacoes.filter(a=>a && typeof a==="object").map(a=>({ id:String(a.id||("n"+Math.random().toString(16).slice(2))), nome:String(a.nome||""), valor:Number(a.valor)||0, quando:String(a.quando||""), feita:!!a.feita }));
+    if(!obj.layoutResumo.includes("anotacoes")){ const i=obj.layoutResumo.indexOf("metas"); obj.layoutResumo.splice(i>=0?i+1:obj.layoutResumo.length,0,"anotacoes"); }
     ["ano","meses"].forEach(id=>{ if(!obj.layoutResumo.includes(id)) obj.layoutResumo.push(id); });
     if(!obj.paleta) obj.paleta = "original";
     if(!obj.historicoBackup) obj.historicoBackup = [];
@@ -2783,6 +2834,7 @@
   }
 
   function renderResumo(){
+    renderAnotacoes();
     const p1 = dadosPessoa('p1'), p2 = dadosPessoa('p2');
     const gastosP1 = totalPessoaSaldo(p1), gastosP2 = totalPessoaSaldo(p2);
     const objetivoP1 = investimentoPessoaMes('p1'), objetivoP2 = investimentoPessoaMes('p2');
@@ -4611,6 +4663,40 @@
     document.getElementById('calcTeclas').addEventListener('click',e=>{ const b=e.target.closest('button[data-k]'); if(b){ tecla(b.dataset.k); try{ navigator.vibrate&&navigator.vibrate(8); }catch(_){} } });
     document.addEventListener('pointerdown',e=>{ if(pn.classList.contains('aberto') && !e.target.closest('#calcPainel, #calcFab')) alternar(false); });
     mostrar();
+  })();
+  // ---------- anotações de contas futuras ----------
+  function renderAnotacoes(){
+    const lista=document.getElementById('anotLista'); if(!lista) return;
+    const itens=estado.anotacoes||[];
+    if(!itens.length){ lista.innerHTML='<p class="anot-vazio">Nenhuma anotação ainda.</p>'; return; }
+    const pend=itens.filter(a=>!a.feita), feitas=itens.filter(a=>a.feita);
+    const total=pend.reduce((t,a)=>t+(Number(a.valor)||0),0);
+    const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const linha=a=>'<div class="anot-item'+(a.feita?' feita':'')+'"><button type="button" class="anot-check" data-anot-check="'+esc(a.id)+'" aria-label="'+(a.feita?'Desmarcar':'Marcar como concluída')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="anot-info"><b>'+esc(a.nome)+'</b>'+(a.quando?'<small>'+esc(a.quando)+'</small>':'')+'</div><span class="anot-val">'+formatarMoeda(a.valor)+'</span><button type="button" class="anot-del" data-anot-del="'+esc(a.id)+'" aria-label="Remover">✕</button></div>';
+    lista.innerHTML='<div class="anot-total"><span>Falta encaixar</span><strong>'+formatarMoeda(total)+'</strong></div>'+pend.map(linha).join('')+
+      (feitas.length?'<p class="anot-sep">Concluídas</p>'+feitas.map(linha).join(''):'');
+  }
+  (function(){
+    const nome=document.getElementById('anotNome'), val=document.getElementById('anotValor'), quando=document.getElementById('anotQuando'), add=document.getElementById('anotAdd');
+    if(!nome) return;
+    ligarCampoMoeda(val);
+    function adicionar(){
+      const n=nome.value.trim(); if(!n){ nome.focus(); return; }
+      if(!Array.isArray(estado.anotacoes)) estado.anotacoes=[];
+      estado.anotacoes.unshift({ id:'n'+Date.now()+Math.random().toString(16).slice(2), nome:n, valor:paraNumero(val.value), quando:quando.value.trim() });
+      nome.value=''; val.value=''; quando.value=''; nome.focus();
+      renderAnotacoes(); salvar();
+    }
+    add.addEventListener('click',adicionar);
+    [nome,val,quando].forEach(i=>i.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); adicionar(); } }));
+    val.addEventListener('input',e=>{ e.target.value=saneandoDigitacaoMoeda(e.target.value); });
+    document.getElementById('anotLista').addEventListener('click',e=>{
+      const ck=e.target.closest('[data-anot-check]');
+      if(ck){ const x=(estado.anotacoes||[]).find(i=>i.id===ck.dataset.anotCheck); if(x){ x.feita=!x.feita; renderAnotacoes(); salvar(); } return; }
+      const b=e.target.closest('[data-anot-del]'); if(!b) return;
+      const a=(estado.anotacoes||[]).find(x=>x.id===b.dataset.anotDel); if(!a) return;
+      pedirConfirmacao('Remover a anotação "'+a.nome+'"?',()=>{ estado.anotacoes=estado.anotacoes.filter(x=>x.id!==a.id); renderAnotacoes(); salvar(); });
+    });
   })();
   // ---------- editar forma de pagamento de um gasto já existente ----------
   document.querySelectorAll('#editarPagamentoGrupo .pagamento-opcao').forEach(btn=>{
