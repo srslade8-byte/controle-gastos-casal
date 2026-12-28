@@ -1497,6 +1497,8 @@
   .anot-edit-bt button{flex:1;height:40px;border-radius:13px;border:none;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;}
   .ae-cancelar{background:var(--white);color:var(--ink-soft);}
   .ae-salvar{color:#fff;background:linear-gradient(145deg,var(--hero-a),var(--hero-b));}
+  .aviso-trazido{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(240,170,60,.16);color:var(--ink);font-size:12.5px;line-height:1.45;}
+  .btn-atualizar-trazido{display:block;margin-top:8px;border:none;border-radius:12px;padding:9px 12px;font-family:inherit;font-weight:600;font-size:13px;color:#fff;background:linear-gradient(145deg,var(--hero-a),var(--hero-b));cursor:pointer;}
 </style>
 </head>
 <body>
@@ -2076,7 +2078,6 @@
     if(!mudou) return; // era só o eco da própria escrita confirmada pelo servidor
     estado = migrado;
     obterMes(estado.mesAtual);
-    sincronizarSaldosTrazidos();
     auditarMudancas('sync');
     aplicarTema();
     atualizarRotulosNomes();
@@ -2683,8 +2684,6 @@
     }
     obterMes(estado.mesAtual);
     snapAudit = auditSnap();
-    sincronizarSaldosTrazidos();
-    auditarMudancas('auto');
     aplicarTema();
     atualizarRotulosNomes();
     atualizarCabecalhoMes();
@@ -2698,7 +2697,7 @@
   function salvar(){
     clearTimeout(salvarTimeout);
     salvarTimeout = setTimeout(async ()=>{
-      try{ sincronizarSaldosTrazidos(); auditarMudancas('local'); }catch(e){}
+      try{ auditarMudancas('local'); }catch(e){}
       try{ localStorage.setItem('controle-de-gastos-estado', JSON.stringify(estado));
         const backupLabel = document.getElementById('ultimoBackupLabel');
         if(backupLabel) backupLabel.textContent = estado.historicoBackup?.[0] ? `Último: ${rotuloDataHora(estado.historicoBackup[0].quando)}` : 'Backup local automático ativo.'; }
@@ -2840,10 +2839,12 @@
         const mesAnteriorChave = deslocarMes(estado.mesAtual, -1);
         if(!estado.meses[mesAnteriorChave]) return '';
         if(Number(p.saldoTrazido) || p.trazerAuto){
+          const atualPrev = Math.round(sobraPessoaMes(chave, mesAnteriorChave)*100)/100;
+          const mudou = Math.abs(atualPrev - (Number(p.saldoTrazido)||0)) > 0.004;
           return `<div class="saldo-trazido-linha">
             <span>💰 Sobra do mês passado: <b>${formatarMoeda(p.saldoTrazido)}</b></span>
             <button type="button" class="btn-remover-trazido" data-pessoa="${chave}">tirar</button>
-          </div>`;
+          </div>`+(mudou?`<div class="aviso-trazido">O mês passado mudou desde que você trouxe a sobra: hoje ele fecha em <b>${formatarMoeda(atualPrev)}</b>. Se o valor que você trouxe estava certo, ignore.<button type="button" class="btn-atualizar-trazido" data-pessoa="${chave}" data-valor="${atualPrev}">Atualizar para ${formatarMoeda(atualPrev)}</button></div>`:'');
         }
         const sobraAnteriorValor = sobraPessoaMes(chave, mesAnteriorChave);
         return `<button type="button" class="btn-trazer-saldo" data-pessoa="${chave}" data-valor-trazer="${sobraAnteriorValor}">↩️ Trazer o que sobrou do mês anterior (${formatarMoeda(sobraAnteriorValor)})</button>`;
@@ -2980,7 +2981,6 @@
 
   // ---------- renderizar tudo ----------
   function renderTudo(){
-    sincronizarSaldosTrazidos();
     document.getElementById('viewP1').innerHTML = construirAbaPessoa('p1');
     document.getElementById('viewP2').innerHTML = construirAbaPessoa('p2');
     renderResumo();
@@ -2991,7 +2991,6 @@
   }
 
   function renderResumo(){
-    sincronizarSaldosTrazidos();
     renderAnotacoes();
     const p1 = dadosPessoa('p1'), p2 = dadosPessoa('p2');
     const gastosP1 = totalPessoaSaldo(p1), gastosP2 = totalPessoaSaldo(p2);
@@ -4025,6 +4024,13 @@
         dadosPessoa(chaveP).saldoTrazido = valor; dadosPessoa(chaveP).trazerAuto = true;
         renderTudo();
         salvar();
+      };
+    });
+    document.querySelectorAll('.btn-atualizar-trazido').forEach(btn=>{
+      btn.onclick = e=>{
+        const chaveP = e.currentTarget.dataset.pessoa;
+        dadosPessoa(chaveP).saldoTrazido = parseFloat(e.currentTarget.dataset.valor)||0;
+        renderTudo(); salvar();
       };
     });
     document.querySelectorAll('.btn-remover-trazido').forEach(btn=>{
