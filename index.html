@@ -2072,6 +2072,13 @@
       aplicarPendenteTimeout = setTimeout(aplicarEstadoRemotoPendente, 700);
       return;
     }
+    let pendenteLocal = false;
+    try{ pendenteLocal = localStorage.getItem('cg-sync-pendente')==='1'; }catch(_){}
+    if(pendenteLocal){ // este celular tem alteração que ainda não chegou no servidor: ela vale mais que o dado antigo de lá
+      estadoRemotoPendente = null;
+      enviarParaSync();
+      return;
+    }
     const recebido = estadoRemotoPendente;
     estadoRemotoPendente = null;
     const migrado = migrar(recebido);
@@ -2111,13 +2118,32 @@
     }
   }, true);
 
+  function avisoSync(msg){
+    let el=document.getElementById('syncAviso');
+    if(!msg){ if(el) el.remove(); return; }
+    if(!el){
+      el=document.createElement('button'); el.type='button'; el.id='syncAviso';
+      el.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:90;border:none;border-radius:14px;padding:10px 14px;font:600 12.5px/1.35 inherit;font-family:inherit;color:#5a3b00;background:#ffe3a6;box-shadow:0 10px 24px -10px rgba(0,0,0,.35);text-align:left;cursor:pointer;';
+      el.onclick=()=>enviarParaSync();
+      document.body.appendChild(el);
+    }
+    el.textContent=msg;
+  }
   function enviarParaSync(){
     if(!dbSync || !grupoId) return;
     estadoRemotoPendente = null; // o que vamos gravar já é a versão mais nova
+    let payload;
+    try{ payload = JSON.parse(JSON.stringify(estado)); }catch(e){ return; } // tira campos "undefined", que o Firebase recusa
     dbSync.collection('casais').doc(grupoId).set({
-      estado: estado,
+      estado: payload,
       atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
-    }, {merge:true}).catch(()=>{});
+    }).then(()=>{
+      try{ localStorage.removeItem('cg-sync-pendente'); }catch(_){}
+      avisoSync(null);
+    }).catch(err=>{
+      try{ console.error('sync', err); }catch(_){}
+      avisoSync('⚠️ Não consegui sincronizar com o outro celular. Seus dados estão salvos aqui. Toque para tentar de novo.' + (err && err.code ? ' ('+err.code+')' : ''));
+    });
   }
 
   function conectarComoGrupo(codigo){
@@ -2673,7 +2699,7 @@
           return;
         }
       }
-      estado.atividades.unshift({ id:'at-'+agora+Math.random().toString(16).slice(2), quando:new Date().toISOString(), origem, pessoa:e.pessoa, mes:e.mes, texto:e.texto, chave:e.chave, de:e.de, para:e.para, valor:e.valor, sinal:e.sinal });
+      estado.atividades.unshift({ id:'at-'+agora+Math.random().toString(16).slice(2), quando:new Date().toISOString(), origem, pessoa:e.pessoa||'', mes:e.mes||'', texto:e.texto, chave:e.chave||null, de:(e.de===undefined?null:e.de), para:(e.para===undefined?null:e.para), valor:(e.valor===undefined?0:e.valor), sinal:e.sinal||'' });
     });
     estado.atividades = estado.atividades.slice(0,400);
   }
@@ -2700,6 +2726,7 @@
   function salvar(){
     clearTimeout(salvarTimeout);
     ultimaEdicaoLocal = Date.now();
+    if(grupoId){ try{ localStorage.setItem('cg-sync-pendente','1'); }catch(_){} }
     salvarTimeout = setTimeout(async ()=>{
       salvarTimeout = null;
       try{ auditarMudancas('local'); }catch(e){}
