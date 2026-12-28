@@ -2042,6 +2042,7 @@
   let estadoRemotoPendente = null;
   let aplicarPendenteTimeout = null;
   let ultimaDigitacaoLocal = 0;
+  let ultimaEdicaoLocal = 0;
 
   function usuarioEstaDigitando(){
     const el = document.activeElement;
@@ -2065,7 +2066,8 @@
 
   function aplicarEstadoRemotoPendente(){
     if(!estadoRemotoPendente) return;
-    if(usuarioEstaDigitando()){
+    // não deixa um dado remoto antigo desfazer uma edição que ainda nem foi enviada
+    if(usuarioEstaDigitando() || salvarTimeout || (Date.now()-ultimaEdicaoLocal) < 4000){
       clearTimeout(aplicarPendenteTimeout);
       aplicarPendenteTimeout = setTimeout(aplicarEstadoRemotoPendente, 700);
       return;
@@ -2111,6 +2113,7 @@
 
   function enviarParaSync(){
     if(!dbSync || !grupoId) return;
+    estadoRemotoPendente = null; // o que vamos gravar já é a versão mais nova
     dbSync.collection('casais').doc(grupoId).set({
       estado: estado,
       atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
@@ -2696,7 +2699,9 @@
 
   function salvar(){
     clearTimeout(salvarTimeout);
+    ultimaEdicaoLocal = Date.now();
     salvarTimeout = setTimeout(async ()=>{
+      salvarTimeout = null;
       try{ auditarMudancas('local'); }catch(e){}
       try{ localStorage.setItem('controle-de-gastos-estado', JSON.stringify(estado));
         const backupLabel = document.getElementById('ultimoBackupLabel');
@@ -4111,6 +4116,10 @@
         const item = dadosPessoa(pessoa).gastos[idx];
         item.pago = !item.pago;
         atualizarPagoLinha(pessoa, idx);
+        const nv = pessoa === 'p1' ? 'P1' : 'P2';
+        const totEl = document.querySelector(`#view${nv} .total-valor`);
+        if(totEl) totEl.textContent = formatarMoeda(totalPessoaTudo(dadosPessoa(pessoa)));
+        renderResumo();
         salvar();
       };
     });

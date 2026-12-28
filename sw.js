@@ -1,4 +1,4 @@
-const CACHE_NOME = 'controle-de-gastos-v61';
+const CACHE_NOME = 'controle-de-gastos-v62';
 const ARQUIVOS = [
   './',
   './index.html',
