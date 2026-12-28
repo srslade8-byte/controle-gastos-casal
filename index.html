@@ -1902,7 +1902,7 @@
 <div class="confirm-overlay oculto" id="modalAtividades">
   <div class="confirm-box">
     <h3>Atividades recentes</h3>
-    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 10px;">O que cada um de vocês adicionou ou removeu.</p>
+    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 10px;">Tudo que mudou nos números do app, com data e hora.</p>
     <div id="listaAtividades" style="max-height:50vh;overflow-y:auto;"></div>
     <div class="confirm-botoes"><button id="fecharModalAtividades" style="flex:1;">Fechar</button></div>
   </div>
@@ -2076,6 +2076,8 @@
     if(!mudou) return; // era só o eco da própria escrita confirmada pelo servidor
     estado = migrado;
     obterMes(estado.mesAtual);
+    sincronizarSaldosTrazidos();
+    auditarMudancas('sync');
     aplicarTema();
     atualizarRotulosNomes();
     atualizarCabecalhoMes();
@@ -2147,6 +2149,7 @@
 
   // ---------- feed de atividades (quem adicionou/removeu o quê) ----------
   function registrarAtividade(pessoaChave, acao, item){
+    return; // agora tudo é registrado automaticamente por auditarMudancas()
     if(!estado.atividades) estado.atividades = [];
     const nomePessoa = estado.nomes?.[pessoaChave] || (pessoaChave==='p1'?'Pessoa 1':'Pessoa 2');
     estado.atividades.unshift({
@@ -2181,14 +2184,23 @@
       cont.innerHTML = '<p class="card-sub" style="margin:10px 0;">Nenhuma movimentação ainda.</p>';
       return;
     }
+    const esc = t=>String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
     cont.innerHTML = lista.map(a=>{
+      const quandoAbs = rotuloDataHora(a.quando);
+      if(a.texto){
+        const tag = a.origem==='sync' ? ' · recebido do outro aparelho' : (a.origem==='auto' ? ' · atualização automática' : '');
+        const mes = a.mes ? ' · mês '+rotuloMesCurto(a.mes) : '';
+        let valorHtml = '';
+        if(a.sinal && a.valor){ const neg = a.sinal==='menos'; valorHtml = '<div class="atividade-valor" style="color:'+(neg?'var(--red)':'var(--green)')+';">'+(neg?'−':'+')+' '+formatarMoeda(a.valor)+'</div>'; }
+        return '<div class="atividade-item"><div>'+(a.pessoa?'<strong>'+esc(a.pessoa)+'</strong> · ':'')+esc(a.texto)+'<div class="atividade-quando">'+quandoAbs+' · '+tempoRelativo(a.quando)+mes+tag+'</div></div>'+valorHtml+'</div>';
+      }
       const sinal = a.acao === 'removeu' ? '−' : '+';
       const cor = a.acao === 'removeu' ? 'var(--red)' : 'var(--green)';
-      const descTxt = a.descricao ? ` (${a.descricao})` : '';
+      const descTxt = a.descricao ? ` (${esc(a.descricao)})` : '';
       return `<div class="atividade-item">
         <div>
-          <strong>${a.pessoa}</strong> ${a.acao} <strong>${a.categoria}</strong>${descTxt}
-          <div class="atividade-quando">${tempoRelativo(a.quando)}</div>
+          <strong>${esc(a.pessoa)}</strong> ${esc(a.acao)} <strong>${esc(a.categoria)}</strong>${descTxt}
+          <div class="atividade-quando">${quandoAbs} · ${tempoRelativo(a.quando)}</div>
         </div>
         <div class="atividade-valor" style="color:${cor};">${sinal} ${formatarMoeda(a.valor)}</div>
       </div>`;
@@ -2516,7 +2528,7 @@
     if(!obj.historicoBackup) obj.historicoBackup = [];
     if(!obj.atividades) obj.atividades = [];
     if(!obj.recorrenciasEncerradas) obj.recorrenciasEncerradas = [];
-    Object.values(obj.meses||{}).forEach(m=>{ ["p1","p2"].forEach(k=>{ if(m[k]) { if(m[k].rendaExtra===undefined) m[k].rendaExtra=0; if(!Array.isArray(m[k].rendasExtras)){ m[k].rendasExtras = Number(m[k].rendaExtra)>0 ? [{id:'re-'+Math.random().toString(16).slice(2), valor:Number(m[k].rendaExtra), quando:new Date().toISOString()}] : []; } if(m[k].investimentoObjetivo===undefined) m[k].investimentoObjetivo=0; if(m[k].saldoTrazido===undefined) m[k].saldoTrazido=0; } }); });
+    Object.values(obj.meses||{}).forEach(m=>{ ["p1","p2"].forEach(k=>{ if(m[k]) { if(m[k].rendaExtra===undefined) m[k].rendaExtra=0; if(!Array.isArray(m[k].rendasExtras)){ m[k].rendasExtras = Number(m[k].rendaExtra)>0 ? [{id:'re-'+Math.random().toString(16).slice(2), valor:Number(m[k].rendaExtra), quando:new Date().toISOString()}] : []; } if(m[k].investimentoObjetivo===undefined) m[k].investimentoObjetivo=0; if(m[k].saldoTrazido===undefined) m[k].saldoTrazido=0; if(m[k].trazerAuto===undefined) m[k].trazerAuto = Number(m[k].saldoTrazido)!==0; } }); });
     if(!obj.graficoComparativoTipo) obj.graficoComparativoTipo = "barras";
     if(!obj.graficoCategoriasTipo) obj.graficoCategoriasTipo = "rosca";
     if(!obj.graficoHistoricoTipo) obj.graficoHistoricoTipo = "gastos";
@@ -2533,6 +2545,135 @@
     return obj;
   }
 
+
+  // ---------- saldo trazido sempre atualizado (antes ficava "congelado" no valor do dia em que o botão foi tocado) ----------
+  function sincronizarSaldosTrazidos(){
+    if(!estado || !estado.meses) return;
+    Object.keys(estado.meses).sort().forEach(m=>{
+      const prev = deslocarMes(m,-1);
+      if(!estado.meses[prev]) return;
+      ['p1','p2'].forEach(k=>{
+        const d = estado.meses[m][k];
+        if(d && d.trazerAuto){
+          const novo = Math.round(sobraPessoaMes(k, prev)*100)/100;
+          if(Number(d.saldoTrazido)!==novo) d.saldoTrazido = novo;
+        }
+      });
+    });
+  }
+
+  // ---------- registro de tudo que muda nos números do app ----------
+  let snapAudit = null;
+  function auditSnap(){
+    const out = new Map();
+    if(!estado || !estado.meses) return out;
+    Object.keys(estado.meses).forEach(m=>['p1','p2'].forEach(k=>{
+      const d = estado.meses[m][k]; if(!d) return;
+      out.set(m+'|'+k+'|sal', {t:'sal', m, k, v:Number(d.salario)||0});
+      out.set(m+'|'+k+'|tra', {t:'tra', m, k, v:Number(d.saldoTrazido)||0});
+      (d.rendasExtras||[]).forEach(r=>out.set(m+'|'+k+'|re|'+r.id, {t:'re', m, k, v:Number(r.valor)||0, desc:r.descricao||''}));
+      const cont = {};
+      (d.gastos||[]).forEach(g=>{
+        const v = Number(g.valor)||0; if(!v && !g.pago) return;
+        const grupo = g.fixoId || g.ateId || '';
+        const base = grupo+'|'+g.categoria+'|'+(g.descricao||'')+'|'+(g.parcela||'');
+        cont[base] = (cont[base]||0)+1;
+        out.set(m+'|'+k+'|g|'+base+'|'+cont[base], {t:'g', m, k, v, pago:!!g.pago, cat:g.categoria, desc:g.descricao||'', grupo, parc:g.parcela||''});
+      });
+    }));
+    (estado.metas||[]).forEach(mt=>{
+      out.set('meta|'+mt.id, {t:'meta', nome:mt.nome, v:Number(mt.valorObjetivo)||0});
+      [['aportes','ap'],['retiradas','ret'],['rendimentos','rend']].forEach(([campo,tipo])=>{
+        (mt[campo]||[]).forEach(x=>out.set(tipo+'|'+mt.id+'|'+x.id, {t:tipo, meta:mt.nome, v:Number(x.valor)||0, m:x.mes||'', k:x.pessoa||''}));
+      });
+    });
+    (estado.anotacoes||[]).forEach(a=>out.set('an|'+a.id, {t:'an', nome:a.nome, v:Number(a.valor)||0, feita:!!a.feita, quando:a.quando||''}));
+    return out;
+  }
+  function auditarMudancas(origem){
+    const antes = snapAudit, depois = auditSnap();
+    snapAudit = depois;
+    if(!antes || !estado) return;
+    const nomeP = k => (estado.nomes && estado.nomes[k]) || (k==='p1'?'Pessoa 1':'Pessoa 2');
+    const R = formatarMoeda;
+    const novas = [];
+    const add = (o)=>novas.push(o);
+    const adicionados = [], removidos = [];
+    depois.forEach((n,key)=>{
+      const a = antes.get(key);
+      if(!a){ adicionados.push({key,n}); return; }
+      if(a.v!==n.v || a.pago!==n.pago || a.feita!==n.feita){
+        const pes = n.k ? nomeP(n.k) : '';
+        let texto, de=a.v, para=n.v;
+        if(n.t==='sal') texto = 'Salário: '+R(a.v)+' → '+R(n.v);
+        else if(n.t==='tra') texto = 'Sobra trazida do mês anterior: '+R(a.v)+' → '+R(n.v);
+        else if(n.t==='re') texto = 'Renda extra'+(n.desc?' ('+n.desc+')':'')+': '+R(a.v)+' → '+R(n.v);
+        else if(n.t==='g'){
+          if(a.pago!==n.pago && a.v===n.v){ texto = (n.pago?'Marcou como pago: ':'Desmarcou o pago: ')+n.cat+(n.desc?' ('+n.desc+')':'')+' — '+R(n.v); de=null; para=null; }
+          else texto = 'Valor de '+n.cat+(n.desc?' ('+n.desc+')':'')+': '+R(a.v)+' → '+R(n.v)+(a.pago!==n.pago?(n.pago?' (e marcou pago)':' (e desmarcou o pago)'):'');
+        }
+        else if(n.t==='meta') texto = 'Valor do objetivo "'+n.nome+'": '+R(a.v)+' → '+R(n.v);
+        else if(n.t==='ap') texto = 'Aporte na meta "'+n.meta+'" alterado: '+R(a.v)+' → '+R(n.v);
+        else if(n.t==='an'){ if(a.feita!==n.feita){ texto=(n.feita?'Concluiu':'Reabriu')+' a anotação "'+n.nome+'" ('+R(n.v)+')'; de=null; para=null; } else texto='Anotação "'+n.nome+'": '+R(a.v)+' → '+R(n.v); }
+        else texto = 'Alterou '+n.t+': '+R(a.v)+' → '+R(n.v);
+        add({pessoa:pes, mes:n.m||'', texto, chave:key, de, para});
+      }
+    });
+    antes.forEach((a,key)=>{ if(!depois.has(key)) removidos.push({key,n:a}); });
+    // renomeou? (mesmo mês/pessoa/valor/pago, nome diferente)
+    adicionados.slice().forEach(ad=>{
+      if(ad.n.t!=='g') return;
+      const i = removidos.findIndex(rm=>rm.n.t==='g' && rm.n.m===ad.n.m && rm.n.k===ad.n.k && rm.n.v===ad.n.v && rm.n.pago===ad.n.pago && rm.n.grupo===ad.n.grupo);
+      if(i>=0){
+        const rm = removidos.splice(i,1)[0]; adicionados.splice(adicionados.indexOf(ad),1);
+        add({pessoa:nomeP(ad.n.k), mes:ad.n.m, texto:'Renomeou gasto: '+rm.n.cat+(rm.n.desc?' ('+rm.n.desc+')':'')+' → '+ad.n.cat+(ad.n.desc?' ('+ad.n.desc+')':''), chave:'ren|'+ad.key, de:null, para:null});
+      }
+    });
+    function agrupar(lista, verbo, sinal){
+      const grupos = new Map();
+      lista.forEach(({key,n})=>{
+        if(n.t==='g' && n.grupo){ const gk=verbo+'|'+n.k+'|'+n.grupo; (grupos.get(gk)||grupos.set(gk,[]).get(gk)).push(n); }
+        else grupos.set(key+'|'+verbo, [n]);
+      });
+      grupos.forEach(arr=>{
+        const n = arr[0], qtd = arr.length;
+        const pes = n.k ? nomeP(n.k) : '';
+        let texto;
+        if(n.t==='g') texto = verbo+' gasto '+n.cat+(n.desc?' ('+n.desc+')':'')+(n.parc?' '+n.parc:'')+(qtd>1?(n.grupo.startsWith('fixo')?' — fixo, repetindo em '+qtd+' meses':' — em '+qtd+' meses'):'')+(n.pago?' [pago]':'');
+        else if(n.t==='sal') texto = verbo+' salário';
+        else if(n.t==='re') texto = verbo+' renda extra'+(n.desc?' ('+n.desc+')':'');
+        else if(n.t==='tra') texto = verbo+' sobra trazida do mês anterior';
+        else if(n.t==='meta') texto = verbo+' a meta "'+n.nome+'"';
+        else if(n.t==='ap') texto = verbo+' aporte na meta "'+n.meta+'"'+(n.k?' ('+nomeP(n.k)+')':'');
+        else if(n.t==='ret') texto = verbo+' retirada da meta "'+n.meta+'"';
+        else if(n.t==='rend') texto = verbo+' rendimento da meta "'+n.meta+'"';
+        else if(n.t==='an') texto = verbo+' anotação "'+n.nome+'"'+(n.quando?' ('+n.quando+')':'');
+        else texto = verbo+' '+n.t;
+        add({pessoa:(n.t==='ap'&&n.k)?nomeP(n.k):pes, mes:n.m||'', texto, chave:null, de:null, para:null, valor:(n.t==='tra'||n.t==='sal'&&!n.v)?0:n.v, sinal});
+      });
+    }
+    // não registra itens que "nasceram" zerados (ex.: mês novo criado ao navegar)
+    agrupar(adicionados.filter(x=>!( (x.n.t==='sal'||x.n.t==='tra') && !x.n.v )), 'Adicionou', 'mais');
+    agrupar(removidos.filter(x=>!( (x.n.t==='sal'||x.n.t==='tra') && !x.n.v )), 'Removeu', 'menos');
+    if(!novas.length) return;
+    if(!Array.isArray(estado.atividades)) estado.atividades = [];
+    const agora = Date.now();
+    novas.forEach(e=>{
+      // junta digitações seguidas no mesmo campo (ex.: 1 → 18 → 185) numa linha só
+      if(e.chave){
+        const ult = estado.atividades.find(x=>x.chave===e.chave && x.origem===origem && agora-new Date(x.quando).getTime()<180000);
+        if(ult && ult.de!==undefined && ult.de!==null){
+          ult.para = e.para; ult.texto = e.texto.replace(/: .* → /, ': '+R(ult.de)+' → ');
+          ult.quando = new Date().toISOString();
+          if(ult.de===ult.para) estado.atividades = estado.atividades.filter(x=>x!==ult);
+          return;
+        }
+      }
+      estado.atividades.unshift({ id:'at-'+agora+Math.random().toString(16).slice(2), quando:new Date().toISOString(), origem, pessoa:e.pessoa, mes:e.mes, texto:e.texto, chave:e.chave, de:e.de, para:e.para, valor:e.valor, sinal:e.sinal });
+    });
+    estado.atividades = estado.atividades.slice(0,400);
+  }
+
   async function carregar(){
     try{
       const bruto = localStorage.getItem('controle-de-gastos-estado');
@@ -2541,6 +2682,9 @@
       estado = estadoPadrao();
     }
     obterMes(estado.mesAtual);
+    snapAudit = auditSnap();
+    sincronizarSaldosTrazidos();
+    auditarMudancas('auto');
     aplicarTema();
     atualizarRotulosNomes();
     atualizarCabecalhoMes();
@@ -2554,6 +2698,7 @@
   function salvar(){
     clearTimeout(salvarTimeout);
     salvarTimeout = setTimeout(async ()=>{
+      try{ sincronizarSaldosTrazidos(); auditarMudancas('local'); }catch(e){}
       try{ localStorage.setItem('controle-de-gastos-estado', JSON.stringify(estado));
         const backupLabel = document.getElementById('ultimoBackupLabel');
         if(backupLabel) backupLabel.textContent = estado.historicoBackup?.[0] ? `Último: ${rotuloDataHora(estado.historicoBackup[0].quando)}` : 'Backup local automático ativo.'; }
@@ -2694,7 +2839,7 @@
       ${(() => {
         const mesAnteriorChave = deslocarMes(estado.mesAtual, -1);
         if(!estado.meses[mesAnteriorChave]) return '';
-        if(Number(p.saldoTrazido)){
+        if(Number(p.saldoTrazido) || p.trazerAuto){
           return `<div class="saldo-trazido-linha">
             <span>💰 Sobra do mês passado: <b>${formatarMoeda(p.saldoTrazido)}</b></span>
             <button type="button" class="btn-remover-trazido" data-pessoa="${chave}">tirar</button>
@@ -2835,6 +2980,7 @@
 
   // ---------- renderizar tudo ----------
   function renderTudo(){
+    sincronizarSaldosTrazidos();
     document.getElementById('viewP1').innerHTML = construirAbaPessoa('p1');
     document.getElementById('viewP2').innerHTML = construirAbaPessoa('p2');
     renderResumo();
@@ -2845,6 +2991,7 @@
   }
 
   function renderResumo(){
+    sincronizarSaldosTrazidos();
     renderAnotacoes();
     const p1 = dadosPessoa('p1'), p2 = dadosPessoa('p2');
     const gastosP1 = totalPessoaSaldo(p1), gastosP2 = totalPessoaSaldo(p2);
@@ -3875,7 +4022,7 @@
       btn.onclick = e=>{
         const chaveP = e.currentTarget.dataset.pessoa;
         const valor = parseFloat(e.currentTarget.dataset.valorTrazer) || 0;
-        dadosPessoa(chaveP).saldoTrazido = valor;
+        dadosPessoa(chaveP).saldoTrazido = valor; dadosPessoa(chaveP).trazerAuto = true;
         renderTudo();
         salvar();
       };
@@ -3883,7 +4030,7 @@
     document.querySelectorAll('.btn-remover-trazido').forEach(btn=>{
       btn.onclick = e=>{
         const chaveP = e.currentTarget.dataset.pessoa;
-        dadosPessoa(chaveP).saldoTrazido = 0;
+        dadosPessoa(chaveP).saldoTrazido = 0; dadosPessoa(chaveP).trazerAuto = false;
         renderTudo();
         salvar();
       };
@@ -4197,6 +4344,7 @@
     leitor.onload = ev=>{
       try{
         estado = migrar(JSON.parse(ev.target.result));
+        snapAudit = auditSnap();
         registrarBackup('Importação', `arquivo: ${arquivo.name}`);
         obterMes(estado.mesAtual);
         aplicarTema();
@@ -4308,6 +4456,7 @@
       const dados = doc.data();
       if(dados && dados.estado) estado = migrar(dados.estado);
       obterMes(estado.mesAtual);
+      snapAudit = auditSnap();
       conectarComoGrupo(codigo);
       aplicarTema(); atualizarRotulosNomes(); atualizarCabecalhoMes(); atualizarPaleta(); renderTudo();
       try{ localStorage.setItem('controle-de-gastos-estado', JSON.stringify(estado)); }catch(e){}
