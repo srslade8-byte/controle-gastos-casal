@@ -1561,6 +1561,16 @@
   .fut-input-moeda.mini input{padding:5px 0 !important;width:100%;font-size:13px;}
   .fut-vazio{text-align:center;color:var(--ink-soft);font-size:12.5px;padding:10px 6px;line-height:1.45;}
   .card-gastos.modo-futuros .btn-add-topo{display:none;}
+
+  /* ícones SVG (substituem emojis) */
+  .ico{width:1.2em;height:1.2em;vertical-align:-.22em;flex:none;stroke-width:1.5;}
+  .icone .ico,.pagamento-emoji .ico,.emoji .ico{width:20px;height:20px;}
+  .btn-olho .ico,.menu-toggle .ico{width:20px;height:20px;}
+  .menu-toggle{display:flex;align-items:center;justify-content:center;}
+  .btn-olho{display:flex;align-items:center;justify-content:center;}
+  .calc-teclas button .ico{width:22px;height:22px;}
+  .drawer-head::before{display:none;}
+  .link-mais-opcoes{display:none !important;}
 </style>
 </head>
 <body>
@@ -1569,7 +1579,7 @@
 <div class="calc-painel" id="calcPainel" aria-hidden="true">
   <div class="calc-visor"><div class="calc-expr" id="calcExpr"></div><div class="calc-res" id="calcRes">0</div></div>
   <div class="calc-teclas" id="calcTeclas">
-    <button class="fn" data-k="C">C</button><button class="fn" data-k="⌫">⌫</button><button class="op" data-k="%">%</button><button class="op" data-k="÷">÷</button>
+    <button class="fn" data-k="C">C</button><button class="fn" data-k="⌫" aria-label="Apagar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5H9l-6 7 6 7h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M13 10l4 4M17 10l-4 4"/></svg></button><button class="op" data-k="%">%</button><button class="op" data-k="÷">÷</button>
     <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button class="op" data-k="×">×</button>
     <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button class="op" data-k="−">−</button>
     <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button class="op" data-k="+">+</button>
@@ -1583,44 +1593,26 @@
     <div class="drawer-head"><h2>Organizar app</h2><button class="drawer-close" id="fecharDrawer" aria-label="Fechar menu">×</button></div>
     <div class="drawer-section">
       <h3>Navegação</h3>
-      <button class="drawer-nav" data-drawer-tab="resumo"><span class="icone">▥</span>Resumo geral</button>
-      <button class="drawer-nav" data-drawer-tab="p1"><span class="icone">👤</span><span data-drawer-name="p1">Pessoa 1</span></button>
-      <button class="drawer-nav" data-drawer-tab="p2"><span class="icone">👤</span><span data-drawer-name="p2">Pessoa 2</span></button>
-      <button class="drawer-nav" data-drawer-tab="metas"><span class="icone">🎯</span>Metas e objetivos</button>
-      <button class="drawer-nav" id="drawerAno"><span class="icone">▦</span>Resumo do ano</button>
-      <button class="drawer-nav" id="drawerBusca"><span class="icone">🔍</span>Buscar lançamentos</button>
+      <button class="drawer-nav" data-drawer-tab="resumo"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"/></svg></span>Resumo geral</button>
+      <button class="drawer-nav" data-drawer-tab="p1"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg></span><span data-drawer-name="p1">Pessoa 1</span></button>
+      <button class="drawer-nav" data-drawer-tab="p2"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></svg></span><span data-drawer-name="p2">Pessoa 2</span></button>
+      <button class="drawer-nav" data-drawer-tab="metas"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span>Metas e objetivos</button>
+      <button class="drawer-nav" id="drawerAno"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg></span>Resumo do ano</button>
+      <button class="drawer-nav" id="drawerBusca"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-5-5"/></svg></span>Buscar lançamentos</button>
     </div>
     <div class="drawer-section">
       <h3>Dados</h3>
-      <button class="drawer-action" id="drawerBackup"><span class="icone">☁</span>Backup e importar/exportar</button>
-      <button class="drawer-action" id="drawerSync"><span class="icone">👫</span>Conectar com parceiro(a)</button>
-      <button class="drawer-action" id="drawerAtividades"><span class="icone">🕘</span>Atividades recentes</button>
-      <button class="drawer-action" id="drawerProgramadas"><span class="icone">🗓️</span>Categorias programadas</button>
-      <button class="drawer-action" id="drawerShare"><span class="icone">↗</span>Compartilhar o app</button>
-      <button class="drawer-action drawer-perigo" id="drawerLimpar"><span class="icone">🧹</span>Começar do zero (apagar tudo)</button>
-    </div>
-    <div class="drawer-section">
-      <h3>Fundo</h3>
-      <div class="palette-row">
-        <button class="palette-dot" data-paleta="original" style="background:color-mix(in srgb,#7F63C7 78%,#fff)" aria-label="Roxo" title="Roxo"></button>
-        <button class="palette-dot" data-paleta="lavanda" style="background:color-mix(in srgb,#9A86E6 78%,#fff)" aria-label="Lavanda" title="Lavanda"></button>
-        <button class="palette-dot" data-paleta="azul" style="background:color-mix(in srgb,#3F72C4 78%,#fff)" aria-label="Azul" title="Azul"></button>
-        <button class="palette-dot" data-paleta="ciano" style="background:color-mix(in srgb,#1E9DB5 78%,#fff)" aria-label="Turquesa" title="Turquesa"></button>
-        <button class="palette-dot" data-paleta="menta" style="background:color-mix(in srgb,#3E9B6C 78%,#fff)" aria-label="Verde" title="Verde"></button>
-        <button class="palette-dot" data-paleta="lima" style="background:color-mix(in srgb,#7BA428 78%,#fff)" aria-label="Lima" title="Lima"></button>
-        <button class="palette-dot" data-paleta="amarela" style="background:color-mix(in srgb,#D39A33 78%,#fff)" aria-label="Amarelo" title="Amarelo"></button>
-        <button class="palette-dot" data-paleta="laranja" style="background:color-mix(in srgb,#E2792F 78%,#fff)" aria-label="Laranja" title="Laranja"></button>
-        <button class="palette-dot" data-paleta="coral" style="background:color-mix(in srgb,#DB5B55 78%,#fff)" aria-label="Coral" title="Coral"></button>
-        <button class="palette-dot" data-paleta="rosa" style="background:color-mix(in srgb,#C2579F 78%,#fff)" aria-label="Rosa" title="Rosa"></button>
-        <button class="palette-dot" data-paleta="vinho" style="background:color-mix(in srgb,#9B2D54 78%,#fff)" aria-label="Vinho" title="Vinho"></button>
-        <button class="palette-dot" data-paleta="grafite" style="background:color-mix(in srgb,#5C6577 78%,#fff)" aria-label="Grafite" title="Grafite"></button>
-      </div>
+      <button class="drawer-action" id="drawerBackup"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1 0-9 5.5 5.5 0 0 1 10.6 1.5A3.5 3.5 0 0 1 17 18z"/><path d="M12 12v6M9.5 14.5L12 12l2.5 2.5"/></svg></span>Backup e importar/exportar</button>
+      <button class="drawer-action" id="drawerSync"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1a4.5 4.5 0 0 1 4.5-4.5h3A4.5 4.5 0 0 1 15 19v1"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21 20v-1a4.5 4.5 0 0 0-3-4.2"/></svg></span>Conectar com parceiro(a)</button>
+      <button class="drawer-action" id="drawerAtividades"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v4l3 2"/><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3 18v-5h5"/></svg></span>Atividades recentes</button>
+      <button class="drawer-action" id="drawerProgramadas"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/><rect x="8" y="15" width="3" height="3" rx=".5"/></svg></span>Categorias programadas</button>
+      <button class="drawer-action" id="drawerShare"><span class="icone"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg></span>Compartilhar o app</button>
     </div>
   </aside>
 
   <header>
     <div class="header-topo">
-      <div class="mes-nav"><button class="menu-toggle" id="abrirDrawer" title="Abrir menu">☰</button>
+      <div class="mes-nav"><button class="menu-toggle" id="abrirDrawer" title="Abrir menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <button class="seta" id="mesAnterior" title="Mês anterior">‹</button>
         <button class="mes-label-atual" id="mesAtualLabel" title="Escolher mês">Agosto 2026</button>
         <button class="seta" id="mesProximo" title="Próximo mês">›</button>
@@ -1648,7 +1640,7 @@
       <span class="saldo-titulo-mini">Sobra combinada</span>
       <span class="saldo-linha-direita">
         <span id="saldoGeral" class="saldo-valor-mini">R$ 0,00</span>
-        <button class="btn-olho" id="btnOlhoValores" title="Mostrar/ocultar valores" aria-label="Mostrar ou ocultar valores">👁</button>
+        <button class="btn-olho" id="btnOlhoValores" title="Mostrar/ocultar valores" aria-label="Mostrar ou ocultar valores"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2.4-4 5.4-6 9-6s6.6 2 9 6c-2.4 4-5.4 6-9 6s-6.6-2-9-6z"/><circle cx="12" cy="12" r="2.5"/></svg></button>
       </span>
     </div>
     <div class="pessoas-cards">
@@ -1687,12 +1679,7 @@
     <!-- ===================== RESUMO ===================== -->
     <div id="viewResumo" class="oculto view-conteudo" style="display:flex;flex-direction:column;">
 
-      <div class="atalhos">
-        <button class="atalho" data-ir="p1"><span class="atalho-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span><span class="atalho-nome" data-atalho-nome="p1">Pessoa 1</span></button>
-        <button class="atalho" data-ir="p2"><span class="atalho-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span><span class="atalho-nome" data-atalho-nome="p2">Pessoa 2</span></button>
-        <button class="atalho" data-ir="metas"><span class="atalho-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="atalho-nome">Metas</span></button>
-        <button class="atalho" data-abrir-busca="1"><span class="atalho-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><span class="atalho-nome">Buscar</span></button>
-      </div>
+
 
 
       <section class="card" data-card-id="renda">
@@ -1807,7 +1794,7 @@
       <p class="dica-reordenar">Dica: segure o título de um cartão por um instante e arraste para mudar a ordem.</p>
 
       <div class="acao-compartilhar">
-        <button class="btn-compartilhar" id="btnCompartilharResumo">🔗 Compartilhar resumo do mês</button>
+        <button class="btn-compartilhar" id="btnCompartilharResumo"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg> Compartilhar resumo do mês</button>
       </div>
 
     </div>
@@ -2004,12 +1991,12 @@
     <h3>Forma de pagamento</h3>
     <p style="font-size:13px;color:var(--ink-soft);margin:0 0 10px;" id="editarPagamentoCategoria"></p>
     <div class="pagamento-grupo" id="editarPagamentoGrupo">
-      <button type="button" class="pagamento-opcao" data-editar-valor="dinheiro"><span class="pagamento-emoji">💵</span><span>Dinheiro</span></button>
-      <button type="button" class="pagamento-opcao" data-editar-valor="pix"><span class="pagamento-emoji">🔑</span><span>Pix</span></button>
-      <button type="button" class="pagamento-opcao" data-editar-valor="debito"><span class="pagamento-emoji">💳</span><span>Débito</span></button>
-      <button type="button" class="pagamento-opcao" data-editar-valor="credito"><span class="pagamento-emoji">💳</span><span>Crédito</span></button>
-      <button type="button" class="pagamento-opcao" data-editar-valor="objetivo"><span class="pagamento-emoji">🎯</span><span>Objetivo</span></button>
-      <button type="button" class="pagamento-opcao" data-editar-valor="futuro"><span class="pagamento-emoji">🗓️</span><span>Gasto futuro</span></button>
+      <button type="button" class="pagamento-opcao" data-editar-valor="dinheiro"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/></svg></span><span>Dinheiro</span></button>
+      <button type="button" class="pagamento-opcao" data-editar-valor="pix"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h13l-4-4M17 16H4l4 4"/></svg></span><span>Pix</span></button>
+      <button type="button" class="pagamento-opcao" data-editar-valor="debito"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></span><span>Débito</span></button>
+      <button type="button" class="pagamento-opcao" data-editar-valor="credito"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></span><span>Crédito</span></button>
+      <button type="button" class="pagamento-opcao" data-editar-valor="objetivo"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>Objetivo</span></button>
+      <button type="button" class="pagamento-opcao" data-editar-valor="futuro"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/><rect x="8" y="15" width="3" height="3" rx=".5"/></svg></span><span>Gasto futuro</span></button>
     </div>
     <div class="campo-parcelas oculto" id="editarFuturoCampo">
       <label>Usar o dinheiro guardado de qual gasto futuro?</label>
@@ -2032,6 +2019,9 @@
 
 <script>
 (function(){
+  const ICO_PATHS = {"menu": "<path d=\"M4 6h16M4 12h16M4 18h16\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M3 20v-1a4.5 4.5 0 0 1 4.5-4.5h3A4.5 4.5 0 0 1 15 19v1\"/><path d=\"M16 4.6a3.5 3.5 0 0 1 0 6.8M21 20v-1a4.5 4.5 0 0 0-3-4.2\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"M20 20l-5-5\"/>", "chart": "<path d=\"M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z\"/>", "calendar": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M4 11h16\"/>", "calendar-event": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M4 11h16\"/><rect x=\"8\" y=\"15\" width=\"3\" height=\"3\" rx=\".5\"/>", "cloud": "<path d=\"M7 18a4.5 4.5 0 0 1 0-9 5.5 5.5 0 0 1 10.6 1.5A3.5 3.5 0 0 1 17 18z\"/><path d=\"M12 12v6M9.5 14.5L12 12l2.5 2.5\"/>", "history": "<path d=\"M12 8v4l3 2\"/><path d=\"M3.5 12a8.5 8.5 0 1 1 2.5 6\"/><path d=\"M3 18v-5h5\"/>", "share": "<circle cx=\"6\" cy=\"12\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><circle cx=\"18\" cy=\"18\" r=\"2.5\"/><path d=\"M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6\"/>", "trash": "<path d=\"M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3\"/>", "eye": "<path d=\"M3 12c2.4-4 5.4-6 9-6s6.6 2 9 6c-2.4 4-5.4 6-9 6s-6.6-2-9-6z\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/>", "eye-off": "<path d=\"M3 12c2.4-4 5.4-6 9-6s6.6 2 9 6c-2.4 4-5.4 6-9 6s-6.6-2-9-6z\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M4 4l16 16\"/>", "link": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>", "cash": "<rect x=\"3\" y=\"7\" width=\"18\" height=\"10\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6.5 12h.01M17.5 12h.01\"/>", "transfer": "<path d=\"M7 8h13l-4-4M17 16H4l4 4\"/>", "card": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"M3 10h18M7 15h3\"/>", "alert": "<path d=\"M12 9v4M12 16.5h.01\"/><path d=\"M10.3 4.2L2.8 17.5A2 2 0 0 0 4.5 20.5h15a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z\"/>", "undo": "<path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 0 12h-2\"/>", "pin": "<path d=\"M15 4.5l-4 4-4 1.5-1.5 1.5 7 7 1.5-1.5 1.5-4 4-4\"/><path d=\"M9 15l-5 5M14.5 4l5.5 5.5\"/>", "wallet": "<path d=\"M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3M19 16v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6\"/><path d=\"M20 12v4h-4a2 2 0 0 1 0-4z\"/>", "scale": "<path d=\"M7 20h10M12 4v16M5 7l7-2 7 2\"/><path d=\"M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "check": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 12.5l2.5 2.5 4.5-5\"/>", "backspace": "<path d=\"M20 5H9l-6 7 6 7h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z\"/><path d=\"M13 10l4 4M17 10l-4 4\"/>", "cart": "<circle cx=\"7\" cy=\"19\" r=\"1.5\"/><circle cx=\"17\" cy=\"19\" r=\"1.5\"/><path d=\"M3 4h2l2.5 11h10l2-8H6\"/>", "home": "<path d=\"M4 12l8-8 8 8M6 10v9a1 1 0 0 0 1 1h3v-5h4v5h3a1 1 0 0 0 1-1v-9\"/>", "car": "<circle cx=\"7\" cy=\"17\" r=\"2\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/><path d=\"M5 17H3v-5l2-5h10l4 5h2v5h-2M9 17h6M3 12h18M11 7v5\"/>", "fork": "<path d=\"M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 21V3c-2.2 1.5-3 4-3 7v3h3\"/>", "pill": "<path d=\"M4.5 13.5l9-9a4.5 4.5 0 0 1 6.4 6.4l-9 9a4.5 4.5 0 0 1-6.4-6.4zM9 9l6 6\"/>", "ticket": "<path d=\"M15 5v2M15 11v2M15 17v2M5 5h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4V7a2 2 0 0 1 2-2z\"/>", "book": "<path d=\"M3 19a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13\"/>", "receipt": "<path d=\"M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2zM9 8h6M9 12h6\"/>", "shirt": "<path d=\"M15 4l6 2v5h-3v8a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-8H3V6l6-2a3 3 0 0 0 6 0z\"/>", "coin": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M14.8 9a2 2 0 0 0-1.8-1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1M12 6v2M12 16v2\"/>"};
+  function ico(n){ return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICO_PATHS[n]||'')+'</svg>'; }
+
 
   const CATEGORIAS_P1 = [];
   const CATEGORIAS_P2 = [];
@@ -2211,7 +2201,7 @@
       avisoSync(null);
     }).catch(err=>{
       try{ console.error('sync', err); }catch(_){}
-      avisoSync('⚠️ Não consegui sincronizar com o outro celular. Seus dados estão salvos aqui. Toque para tentar de novo.' + (err && err.code ? ' ('+err.code+')' : ''));
+      avisoSync('Não consegui sincronizar com o outro celular. Seus dados estão salvos aqui. Toque para tentar de novo.' + (err && err.code ? ' ('+err.code+')' : ''));
     });
   }
 
@@ -2343,7 +2333,7 @@
     if(!anterior) return null;
     const diffPct = ((atual - anterior) / anterior) * 100;
     if(Math.abs(diffPct) < 1) return null;
-    const seta = diffPct > 0 ? '▲' : '▼';
+    const seta = diffPct > 0 ? '↑' : '↓';
     return { texto: `${seta}${Math.abs(Math.round(diffPct))}%`, subiu: diffPct > 0 };
   }
   // ---------- entrada de valores em reais (aceita vírgula, formata bonitinho ao sair do campo) ----------
@@ -2431,16 +2421,16 @@
   }
   function iconeCategoria(nome){
     const n = String(nome||'').toLowerCase();
-    if(/mercado|supermercado|feira/.test(n)) return '🛒';
-    if(/casa|aluguel|moradia|condom/.test(n)) return '🏠';
-    if(/transporte|combust|gasolina|uber|ônibus|onibus/.test(n)) return '🚗';
-    if(/comida|restaurante|lanche|delivery/.test(n)) return '🍽️';
-    if(/saúde|saude|farmácia|farmacia|médic|medic/.test(n)) return '💊';
-    if(/lazer|cinema|jogo|viagem/.test(n)) return '🎟️';
-    if(/educa|curso|escola|faculdade/.test(n)) return '📚';
-    if(/conta|luz|água|agua|internet|telefone/.test(n)) return '🧾';
-    if(/roupa|vest/.test(n)) return '👕';
-    return '💸';
+    if(/mercado|supermercado|feira/.test(n)) return ico('cart');
+    if(/casa|aluguel|moradia|condom/.test(n)) return ico('home');
+    if(/transporte|combust|gasolina|uber|ônibus|onibus/.test(n)) return ico('car');
+    if(/comida|restaurante|lanche|delivery/.test(n)) return ico('fork');
+    if(/saúde|saude|farmácia|farmacia|médic|medic/.test(n)) return ico('pill');
+    if(/lazer|cinema|jogo|viagem/.test(n)) return ico('ticket');
+    if(/educa|curso|escola|faculdade/.test(n)) return ico('book');
+    if(/conta|luz|água|agua|internet|telefone/.test(n)) return ico('receipt');
+    if(/roupa|vest/.test(n)) return ico('shirt');
+    return ico('coin');
   }
   function rotuloDataHora(iso){ return new Date(iso).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}); }
 
@@ -2449,16 +2439,16 @@
   }
   function infoPagamento(item){
     switch(item.pagamento){
-      case 'pix': return {classe:'pix', emoji:'🔑', titulo:'Pago via Pix', texto:'Pix'};
-      case 'debito': return {classe:'debito', emoji:'💳', titulo:'Pago no cartão de débito', texto:'Débito'};
-      case 'credito': return {classe:'credito', emoji:'💳', titulo:'Pago no cartão de crédito', texto:'Crédito'};
+      case 'pix': return {classe:'pix', emoji:ico('transfer'), titulo:'Pago via Pix', texto:'Pix'};
+      case 'debito': return {classe:'debito', emoji:ico('card'), titulo:'Pago no cartão de débito', texto:'Débito'};
+      case 'credito': return {classe:'credito', emoji:ico('card'), titulo:'Pago no cartão de crédito', texto:'Crédito'};
       case 'objetivo': {
         const meta = (estado.metas||[]).find(m=>m.id===item.origemMeta);
-        return {classe:'objetivo', emoji:'🎯', titulo:'Pago com o saldo do objetivo'+(meta?(' "'+meta.nome+'"'):''), texto: meta ? meta.nome : 'Objetivo'};
+        return {classe:'objetivo', emoji:ico('target'), titulo:'Pago com o saldo do objetivo'+(meta?(' "'+meta.nome+'"'):''), texto: meta ? meta.nome : 'Objetivo'};
       }
       case 'futuro': {
         const fu = (estado.futuros||[]).find(f=>f.id===item.origemFuturo);
-        return {classe:'objetivo', emoji:'🗓️', titulo:'Pago com o dinheiro guardado'+(fu?(' para "'+fu.nome+'"'):''), texto: fu ? fu.nome : 'Gasto futuro'};
+        return {classe:'objetivo', emoji:ico('calendar-event'), titulo:'Pago com o dinheiro guardado'+(fu?(' para "'+fu.nome+'"'):''), texto: fu ? fu.nome : 'Gasto futuro'};
       }
       default: return null;
     }
@@ -2575,7 +2565,7 @@
   }
   function atualizarPaleta(){
     document.body.className = document.body.className.split(' ').filter(c=>!c.startsWith('paleta-')).join(' ');
-    if(estado.paleta && estado.paleta !== 'original') document.body.classList.add('paleta-'+estado.paleta);
+    
     document.querySelectorAll('.palette-dot').forEach(b=>b.classList.toggle('ativa',b.dataset.paleta===estado.paleta));
   }
 
@@ -2856,11 +2846,11 @@
   document.getElementById('btnOlhoValores').addEventListener('click', ()=>{
     const oculto = document.querySelector('header').classList.toggle('valores-ocultos');
     try{ localStorage.setItem('controle-de-gastos-valores-ocultos', oculto ? '1' : '0'); }catch(e){}
-    document.getElementById('btnOlhoValores').textContent = oculto ? '🙈' : '👁';
+    document.getElementById('btnOlhoValores').innerHTML = oculto ? ico('eye-off') : ico('eye');
   });
   if(localStorage.getItem('controle-de-gastos-valores-ocultos') === '1'){
     document.querySelector('header').classList.add('valores-ocultos');
-    document.getElementById('btnOlhoValores').textContent = '🙈';
+    document.getElementById('btnOlhoValores').innerHTML = ico('eye-off');
   }
 
   document.querySelectorAll('.pessoa-card-topo').forEach(btn=>{
@@ -3042,12 +3032,12 @@
           const atualPrev = Math.round(sobraPessoaMes(chave, mesAnteriorChave)*100)/100;
           const mudou = Math.abs(atualPrev - (Number(p.saldoTrazido)||0)) > 0.004;
           return `<div class="saldo-trazido-linha">
-            <span>💰 Sobra do mês passado: <b>${formatarMoeda(p.saldoTrazido)}</b></span>
+            <span>${ico('wallet')} Sobra do mês passado: <b>${formatarMoeda(p.saldoTrazido)}</b></span>
             <button type="button" class="btn-remover-trazido" data-pessoa="${chave}">tirar</button>
           </div>`+(mudou?`<div class="aviso-trazido">O mês passado mudou desde que você trouxe a sobra: hoje ele fecha em <b>${formatarMoeda(atualPrev)}</b>. Se o valor que você trouxe estava certo, ignore.<button type="button" class="btn-atualizar-trazido" data-pessoa="${chave}" data-valor="${atualPrev}">Atualizar para ${formatarMoeda(atualPrev)}</button></div>`:'');
         }
         const sobraAnteriorValor = sobraPessoaMes(chave, mesAnteriorChave);
-        return `<button type="button" class="btn-trazer-saldo" data-pessoa="${chave}" data-valor-trazer="${sobraAnteriorValor}">↩️ Trazer o que sobrou do mês anterior (${formatarMoeda(sobraAnteriorValor)})</button>`;
+        return `<button type="button" class="btn-trazer-saldo" data-pessoa="${chave}" data-valor-trazer="${sobraAnteriorValor}">${ico('undo')} Trazer o que sobrou do mês anterior (${formatarMoeda(sobraAnteriorValor)})</button>`;
       })()}
       </div></div>
       <div class="sub-sec ${subFechado(chave+'-ext')?'fechada':''}">
@@ -3056,7 +3046,7 @@
       <div class="renda-extra-row">
         <div class="re-add"><span>R$</span><input type="text" inputmode="decimal" class="input-renda-extra" data-pessoa="${chave}" value="" placeholder="0,00"><button type="button" class="btn-add-renda-extra" data-pessoa="${chave}">Adicionar</button></div>
         <input type="text" class="input-renda-desc" data-pessoa="${chave}" maxlength="40" placeholder="De onde veio? (opcional)" autocomplete="off">
-        ${(p.rendasExtras||[]).length ? `<div class="re-lista">${p.rendasExtras.slice().reverse().map(r=>`<div class="re-item"><span class="re-val">+ ${formatarMoeda(r.valor)}${r.descricao ? ` <span class="re-desc">(${String(r.descricao).replace(/</g,'&lt;')})</span>` : ''}</span><span class="re-data">${new Date(r.quando).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><button type="button" class="btn-del-renda-extra" data-pessoa="${chave}" data-id="${r.id}" aria-label="Remover">×</button></div>`).join('')}</div>` : `<p class="re-vazio">Cada vez que receber um extra, digite o valor e toque em Adicionar. Eles se somam sozinhos.</p>`}
+        ${(p.rendasExtras||[]).length ? `<div class="re-lista">${p.rendasExtras.slice().reverse().map(r=>`<div class="re-item"><span class="re-val">+ ${formatarMoeda(r.valor)}${r.descricao ? ` <span class="re-desc">(${String(r.descricao).replace(/</g,'&lt;')})</span>` : ''}</span><span class="re-data">${new Date(r.quando).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</span><button type="button" class="btn-del-renda-extra" data-pessoa="${chave}" data-id="${r.id}" aria-label="Remover">×</button></div>`).join('')}</div>` : `<p class="re-vazio">Cada renda extra soma ao total do mês.</p>`}
       </div>
       </div></div>
     </section>`;
@@ -3064,7 +3054,7 @@
     html += `<section class="card card-gastos ${modoGastos[chave]==='futuros'?'modo-futuros':''}">
       <button type="button" class="btn-add-topo" data-abrir-topo="${chave}" aria-label="Adicionar categoria" title="Adicionar categoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
       <p class="card-titulo">Gastos</p>
-      <p class="card-sub">Preencha os valores, ou remova uma categoria que você não usa.</p>
+      <p class="card-sub">Valor de cada categoria.</p>
       <div class="seg-gastos">
         <button type="button" class="${modoGastos[chave]!=='futuros'?'ativa':''}" data-fut-modo="${chave}|gastos">Gastos</button>
         <button type="button" class="${modoGastos[chave]==='futuros'?'ativa':''}" data-fut-modo="${chave}|futuros">Gastos futuros</button>
@@ -3082,17 +3072,17 @@
       const infoPg = infoPagamento(item);
       html += `<div class="linha-gasto-swipe">
         <div class="swipe-fundo">
-          <button class="btn-remover-swipe" data-pessoa="${chave}" data-idx="${i}" title="Remover categoria">🗑<span>Remover</span></button>
+          <button class="btn-remover-swipe" data-pessoa="${chave}" data-idx="${i}" title="Remover categoria">${ico('trash')}<span>Remover</span></button>
         </div>
         <div class="linha-gasto ${acimaInicial?'acima-limite':''} ${item.pago?'paga':''} ${gastoAberto(chave,i)?'aberta':''}" id="linha-${chave}-${i}">
         <button class="btn-pago ${item.pago?'marcada':''}" data-pessoa="${chave}" data-idx="${i}" title="${item.pago?'Marcar como pendente':'Marcar como paga'}" aria-label="Marcar como paga"></button>
         <div class="linha-gasto-info">
           <div class="categoria-nome-linha">
             <span class="categoria-icone" title="${item.categoria}">${iconeCategoria(item.categoria)}</span><input type="text" class="categoria-nome-input" data-pessoa="${chave}" data-idx="${i}" data-campo="categoria" value="${item.categoria}">
-            <span class="badge-fixo ${item.fixo?'':'oculto'}" id="badge-fixo-${chave}-${i}" title="Repete todo mês">📌</span>
-            <span class="badge-ate ${item.ateFim?'':'oculto'}" title="Repete até ${item.ateFim?rotuloMes(item.ateFim):''}">🗓️ até ${item.ateFim?rotuloMesCurto(item.ateFim):''}</span>
+            <span class="badge-fixo ${item.fixo?'':'oculto'}" id="badge-fixo-${chave}-${i}" title="Repete todo mês">${ico('pin')}</span>
+            <span class="badge-ate ${item.ateFim?'':'oculto'}" title="Repete até ${item.ateFim?rotuloMes(item.ateFim):''}">${ico('calendar-event')} até ${item.ateFim?rotuloMesCurto(item.ateFim):''}</span>
             <span class="badge-parcela ${infoP?'':'oculto'} ${infoP&&infoP.ultima?'ultima':''}" id="badge-parcela-${chave}-${i}">${infoP?infoP.texto:''}</span>
-            <span class="badge-pagamento-wrap"><button type="button" class="badge-pagamento ${infoPg?infoPg.classe:'vazio'}" data-editar-pagamento="${chave}" data-idx="${i}" title="Alterar forma de pagamento"><span class="emoji">${infoPg?infoPg.emoji:'💰'}</span>${infoPg?infoPg.texto:'Pagamento'}</button></span>
+            <span class="badge-pagamento-wrap"><button type="button" class="badge-pagamento ${infoPg?infoPg.classe:'vazio'}" data-editar-pagamento="${chave}" data-idx="${i}" title="Alterar forma de pagamento"><span class="emoji">${infoPg?infoPg.emoji:ico('wallet')}</span>${infoPg?infoPg.texto:'Pagamento'}</button></span>
           </div>
           <input class="categoria-desc-input" data-pessoa="${chave}" data-idx="${i}" data-campo="descricao" placeholder="adicionar descrição..." value="${item.descricao||''}">
           <div class="aviso-limite" id="aviso-${chave}-${i}">${acimaInicial ? ('Passou o limite de '+formatarMoeda(item.limite)) : ''}</div>
@@ -3120,7 +3110,7 @@
         </div>
       </div>`;
     });
-    if(p.gastos.length) html += `<p class="dica-arrastar">arraste uma categoria pra esquerda pra remover</p>`;
+    if(p.gastos.length) html += `<p class="dica-arrastar">Arraste para a esquerda para remover.</p>`;
 
     html += `</div>
       <div class="total-row">
@@ -3153,12 +3143,12 @@
         </div>
         <label>Forma de pagamento</label>
         <div class="pagamento-grupo" data-pagamento-grupo="${chave}">
-          <button type="button" class="pagamento-opcao ativa" data-pagamento-btn="${chave}" data-pagamento-valor="dinheiro"><span class="pagamento-emoji">💵</span><span>Dinheiro</span></button>
-          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="pix"><span class="pagamento-emoji">🔑</span><span>Pix</span></button>
-          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="debito"><span class="pagamento-emoji">💳</span><span>Débito</span></button>
-          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="credito"><span class="pagamento-emoji">💳</span><span>Crédito</span></button>
-          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="objetivo"><span class="pagamento-emoji">🎯</span><span>Objetivo</span></button>
-          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="futuro"><span class="pagamento-emoji">🗓️</span><span>Gasto futuro</span></button>
+          <button type="button" class="pagamento-opcao ativa" data-pagamento-btn="${chave}" data-pagamento-valor="dinheiro"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/></svg></span><span>Dinheiro</span></button>
+          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="pix"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h13l-4-4M17 16H4l4 4"/></svg></span><span>Pix</span></button>
+          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="debito"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></span><span>Débito</span></button>
+          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="credito"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg></span><span>Crédito</span></button>
+          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="objetivo"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span>Objetivo</span></button>
+          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="futuro"><span class="pagamento-emoji"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/><rect x="8" y="15" width="3" height="3" rx=".5"/></svg></span><span>Gasto futuro</span></button>
         </div>
         <input type="hidden" id="novoPagamento-${chave}" value="dinheiro">
         <div class="campo-parcelas oculto" id="campoParcelas-${chave}">
@@ -3294,11 +3284,11 @@
       };
     });
     const aportes = objetivoP1 + objetivoP2;
-    document.getElementById('resumoInvestimentos').innerHTML = `<div class="ent-inv ${aportes?'':'vazio'}"><span class="ent-inv-ic">🎯</span><div><b>${aportes ? 'Investido nos objetivos: ' + formatarMoeda(aportes) : 'Nada investido nos objetivos neste mês'}</b><small>${aportes ? `${estado.nomes.p1}: ${formatarMoeda(objetivoP1)} · ${estado.nomes.p2}: ${formatarMoeda(objetivoP2)}. Já descontado da sobra.` : 'Aportes feitos nas metas não contam como gasto.'}</small></div></div>`;
+    document.getElementById('resumoInvestimentos').innerHTML = `<div class="ent-inv ${aportes?'':'vazio'}"><span class="ent-inv-ic">${ico('target')}</span><div><b>${aportes ? 'Investido nos objetivos: ' + formatarMoeda(aportes) : 'Nada investido nos objetivos neste mês'}</b><small>${aportes ? `${estado.nomes.p1}: ${formatarMoeda(objetivoP1)} · ${estado.nomes.p2}: ${formatarMoeda(objetivoP2)}. Já descontado da sobra.` : 'Aportes feitos nas metas não contam como gasto.'}</small></div></div>`;
     const saidasTotal = totalP1 + totalP2;
     const diferencaCasal = Math.abs(totalP1 - totalP2);
     const quemMais = totalP1 === totalP2 ? 'Os dois estão iguais neste mês.' : `${totalP1 > totalP2 ? estado.nomes.p1 : estado.nomes.p2} teve mais saídas (${formatarMoeda(diferencaCasal)} de diferença).`;
-    document.getElementById('resumoEquilibrio').innerHTML = `<div class="ent-eq"><span>⚖️</span><div><b>Equilíbrio do casal</b><small>${saidasTotal ? quemMais : 'Ainda sem saídas lançadas.'}</small></div></div>`;
+    document.getElementById('resumoEquilibrio').innerHTML = `<div class="ent-eq"><span>${ico('scale')}</span><div><b>Equilíbrio do casal</b><small>${saidasTotal ? quemMais : 'Ainda sem saídas lançadas.'}</small></div></div>`;
 
     const pctP1 = salP1 > 0 ? Math.min(100,(totalP1/salP1)*100) : (totalP1>0?100:0);
     const pctP2 = salP2 > 0 ? Math.min(100,(totalP2/salP2)*100) : (totalP2>0?100:0);
@@ -3511,7 +3501,7 @@
           <span class="pessoa-numeros">falta ${formatarMoeda(faltaMeta(m))}</span>
         </div>
         <div class="barra-bg"><div class="barra-fill" style="width:${pct}%;background:var(--gold)"></div></div>
-        ${(()=>{ const ip=infoPrazoMeta(m); return ip ? `<div class="meta-prazo-chip ${ip.atrasado?'atrasado':ip.ok?'ok':''}">🗓️ ${ip.texto}</div>` : ''; })()}
+        ${(()=>{ const ip=infoPrazoMeta(m); return ip ? `<div class="meta-prazo-chip ${ip.atrasado?'atrasado':ip.ok?'ok':''}">${ico('calendar-event')} ${ip.texto}</div>` : ''; })()}
       </div>`;
     }).join("");
   }
@@ -3621,12 +3611,12 @@
     });
     verificarConclusoes();
     if(!estado.metas.length){
-      lista.innerHTML = `<div class="meta-vazio">Você ainda não tem nenhum objetivo.<br>Que tal começar com uma geladeira, uma viagem ou a casa própria?</div>`;
+      lista.innerHTML = `<div class="meta-vazio">Nenhum objetivo ainda.</div>`;
       return;
     }
     const filtradas = estado.metas.filter(m => metasAbaAtiva==='concluidos' ? metaConcluida(m) : !metaConcluida(m));
     if(!filtradas.length){
-      lista.innerHTML = `<div class="meta-vazio">${metasAbaAtiva==='concluidos' ? 'Nenhum objetivo concluído ainda.<br>Continue guardando, você chega lá! 💪' : 'Nenhum objetivo a concluir.<br>Crie um novo objetivo abaixo.'}</div>`;
+      lista.innerHTML = `<div class="meta-vazio">${metasAbaAtiva==='concluidos' ? 'Nenhum objetivo concluído ainda.<br>Continue guardando.' : 'Nenhum objetivo a concluir.<br>Crie um novo objetivo abaixo.'}</div>`;
       return;
     }
     lista.innerHTML = filtradas.map(m=>{
@@ -3675,12 +3665,12 @@
       return `<div class="card meta-card ${expandida?'expandida':''}" data-meta-card-id="${m.id}" style="border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);">
         <div class="meta-card-header" data-meta-toggle="${m.id}">
           <div class="meta-header-topo">
-            <span class="meta-header-nome">${m.nome}</span>${(()=>{ const t=tempoConclusaoMeta(m); return t ? `<span class="meta-tempo-chip">⏱ ${t==='no mesmo dia'?'concluído no mesmo dia':'concluído em '+t}</span>` : ''; })()}
+            <span class="meta-header-nome">${m.nome}</span>${(()=>{ const t=tempoConclusaoMeta(m); return t ? `<span class="meta-tempo-chip">${ico('clock')} ${t==='no mesmo dia'?'concluído no mesmo dia':'concluído em '+t}</span>` : ''; })()}
             <span class="meta-header-seta ${expandida?'aberto':''}">⌄</span>
           </div>
           <div class="meta-progress-bg"><div class="meta-progress-fill" style="width:${pct}%"></div></div>
           <div class="meta-numeros"><span>Guardado até agora <b>${formatarMoeda(guardado)}</b></span><span>Falta <b>${formatarMoeda(falta)}</b></span></div>
-          ${(()=>{ const ip=infoPrazoMeta(m); return ip ? `<div class="meta-prazo-chip ${ip.atrasado?'atrasado':ip.ok?'ok':''}">🗓️ ${ip.texto}</div>` : ''; })()}
+          ${(()=>{ const ip=infoPrazoMeta(m); return ip ? `<div class="meta-prazo-chip ${ip.atrasado?'atrasado':ip.ok?'ok':''}">${ico('calendar-event')} ${ip.texto}</div>` : ''; })()}
         </div>
         <div class="meta-detalhe ${expandida?'':'oculto'}" id="meta-detalhe-${m.id}">
           <input type="text" class="meta-nome-input" data-meta-id="${m.id}" data-meta-campo="nome" value="${m.nome}">
@@ -4049,7 +4039,7 @@
 
     if(mesMaisGasto.total > 0){
       destaqueEl.innerHTML = `<div class="hist-destaque">
-        <span class="icone">📌</span>
+        <span class="icone">${ico('pin')}</span>
         <span class="texto">Mês com maiores saídas: <b>${rotuloMes(mesMaisGasto.chave)} — ${formatarMoeda(mesMaisGasto.total)}</b></span>
       </div>`;
     }else{
@@ -4326,7 +4316,7 @@
         const item = dadosPessoa(pessoa).gastos[idx];
         item.categoria = e.target.value;
         const icone = e.target.closest('.categoria-nome-linha')?.querySelector('.categoria-icone');
-        if(icone){ icone.textContent = iconeCategoria(item.categoria); icone.title = item.categoria; }
+        if(icone){ icone.innerHTML = iconeCategoria(item.categoria); icone.title = item.categoria; }
         salvar();
       };
     });
@@ -4763,7 +4753,7 @@
     if(navigator.share) navigator.share({title:'Controle de Gastos',text:texto,url}).catch(()=>{});
     else { navigator.clipboard?.writeText(url); alert('Link do app copiado. Envie esse link para a outra pessoa.'); }
   }
-  document.getElementById('drawerLimpar').onclick=()=>{ abrirFecharDrawer(false); pedirConfirmacao('Apagar TODOS os dados deste aparelho e começar do zero? O app também para de sincronizar. Faça um backup antes se quiser guardar.', ()=>{ try{ desconectarSync(); localStorage.removeItem('controle-de-gastos-estado'); }catch(e){} location.reload(); }); };
+  const _btnLimpar=document.getElementById('drawerLimpar'); if(_btnLimpar) _btnLimpar.onclick=()=>{ abrirFecharDrawer(false); pedirConfirmacao('Apagar TODOS os dados deste aparelho e começar do zero? O app também para de sincronizar. Faça um backup antes se quiser guardar.', ()=>{ try{ desconectarSync(); localStorage.removeItem('controle-de-gastos-estado'); }catch(e){} location.reload(); }); };
   document.getElementById('drawerShare').onclick=()=>{ abrirFecharDrawer(false); compartilharApp(); };
   document.querySelectorAll('[data-drawer-name]').forEach(el=>el.textContent=estado?.nomes?.[el.dataset.drawerName]||el.textContent);
 
@@ -4859,7 +4849,7 @@
     if(!res.length){ el.innerHTML = '<p class="card-sub" style="margin:14px 0 0;text-align:center;">Nenhum lançamento encontrado.</p>'; return; }
     el.innerHTML = `<div class="busca-total"><span>${res.length} ${res.length===1?'lançamento':'lançamentos'}</span><b>${formatarMoeda(total)}</b></div><div class="busca-lista">` + res.slice(0,150).map(r=>{
       const pg = infoPagamento(r.it);
-      return `<button type="button" class="busca-item" data-c="${r.c}" data-k="${r.k}"><div class="busca-item-info"><b>${r.it.categoria}${r.it.descricao?' · '+r.it.descricao:''}</b><small>${rotuloMesCurto(r.c)} · ${estado.nomes[r.k]}${pg?' · '+pg.emoji+' '+pg.texto:''}${r.it.pago?' · ✅ pago':''}</small></div><span class="busca-item-valor">${formatarMoeda(r.it.valor)}</span></button>`;
+      return `<button type="button" class="busca-item" data-c="${r.c}" data-k="${r.k}"><div class="busca-item-info"><b>${r.it.categoria}${r.it.descricao?' · '+r.it.descricao:''}</b><small>${rotuloMesCurto(r.c)} · ${estado.nomes[r.k]}${pg?' · '+pg.texto:''}${r.it.pago?' · pago':''}</small></div><span class="busca-item-valor">${formatarMoeda(r.it.valor)}</span></button>`;
     }).join('') + '</div>' + (res.length>150?'<p class="card-sub" style="text-align:center;">Mostrando os 150 primeiros.</p>':'');
     el.querySelectorAll('.busca-item').forEach(b=>b.onclick=()=>{
       estado.mesAtual = b.dataset.c; obterMes(estado.mesAtual); atualizarCabecalhoMes(); renderTudo(); salvar();
