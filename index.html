@@ -1550,6 +1550,15 @@
   .fut-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--hero-a);background:transparent;color:#fff;font-size:13px;font-weight:700;cursor:pointer;padding:0;flex:none;line-height:1;}
   .fut-check.on{background:var(--hero-a);}
   .fut-chk-linha.feito span:nth-child(2){color:var(--ink-soft);}
+  .fut-toque{cursor:text;border-bottom:1px dashed transparent;}
+  .fut-toque:active{border-bottom-color:var(--hero-a);}
+  b.fut-toque{cursor:text;}
+  .fut-chev{border:none;background:transparent;color:var(--ink-soft);font-size:20px;line-height:1;cursor:pointer;padding:0 2px;transition:transform .3s cubic-bezier(.34,1.4,.5,1);}
+  .fut-chev.on{transform:rotate(180deg);}
+  .fut-topo{align-items:center;}
+  .fut-item .fut-detalhe{margin-top:10px;}
+  .fut-input-moeda.mini{flex:none;width:110px;padding:0 8px;}
+  .fut-input-moeda.mini input{padding:5px 0 !important;width:100%;font-size:13px;}
   .fut-vazio{text-align:center;color:var(--ink-soft);font-size:12.5px;padding:10px 6px;line-height:1.45;}
   .card-gastos.modo-futuros .btn-add-topo{display:none;}
 </style>
@@ -2952,41 +2961,50 @@
   let futForm = null;       // {id, tipo:'guardar'|'rendimento'|'nome'}
   const futHistAberto = new Set();
   function escF(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  const futExpandidos = new Set();
+  let futEdit = null; // {tipo:'nome'|'dep', id, did}
   function futuroCardHtml(f, chave){
     const t = futTotais(f), conc = futConcluido(f);
+    const aberto = futExpandidos.has(f.id);
     const fm = futForm && futForm.id===f.id ? futForm.tipo : null;
+    const editNome = futEdit && futEdit.tipo==='nome' && futEdit.id===f.id;
     const total = t.dep + t.rend;
     const pct = total>0 ? Math.min(100, Math.round(t.usado/total*100)) : 0;
-    let form = '';
-    if(fm==='guardar' || fm==='rendimento'){
-      form = `<div class="fut-form"><div class="fut-input-moeda"><span>R$</span><input type="text" inputmode="decimal" class="fut-valor" id="futInput-${f.id}" placeholder="0,00"></div>
-        <button type="button" class="fut-ok" data-fut-confirmar="${f.id}">${fm==='guardar'?'Guardar':'Adicionar'}</button>
-        <button type="button" class="fut-cancel" data-fut-cancelar="1">✕</button></div>
-        <small class="mini-info">${fm==='guardar'?'Fica só anotado. Marque o check quando for descontar do saldo.':'Quanto o cofrinho rendeu. Entra no saldo, sem descontar do salário.'}</small>`;
-    } else if(fm==='nome'){
-      form = `<div class="fut-form"><input type="text" class="fut-nome-input" id="futInput-${f.id}" maxlength="40" value="${escF(f.nome).replace(/"/g,'')}">
-        <button type="button" class="fut-ok" data-fut-confirmar="${f.id}">Salvar</button>
-        <button type="button" class="fut-cancel" data-fut-cancelar="1">✕</button></div>`;
-    }
-    const linhaChk = d=>`<div class="fut-hist-linha fut-chk-linha ${d.descontado?'feito':''}"><button type="button" class="fut-check ${d.descontado?'on':''}" data-fut-check="${f.id}|${d.id}" aria-label="Descontar do saldo">${d.descontado?'✓':''}</button><span>${d.descontado?'Guardado':'A guardar'} · ${d.mes?rotuloMesCurto(d.mes):''}</span><b class="${d.descontado?'mais':''}">${formatarMoeda(d.valor)}</b><button type="button" class="fut-x" data-fut-del-dep="${f.id}|${d.id}">✕</button></div>`;
+    const linhaDep = d=>{
+      const ed = futEdit && futEdit.tipo==='dep' && futEdit.did===d.id;
+      return `<div class="fut-hist-linha fut-chk-linha ${d.descontado?'feito':''}"><button type="button" class="fut-check ${d.descontado?'on':''}" data-fut-check="${f.id}|${d.id}" aria-label="Descontar do saldo">${d.descontado?'✓':''}</button><span>${d.descontado?'Guardado':'A guardar'} · ${d.mes?rotuloMesCurto(d.mes):''}</span>${ed
+        ? `<div class="fut-input-moeda mini"><span>R$</span><input type="text" inputmode="decimal" class="fut-valor fut-edit-input" id="futEditInput" value="${formatarValorInput(d.valor)}"></div>`
+        : `<b class="fut-toque ${d.descontado?'mais':''}" data-fut-edit-dep="${f.id}|${d.id}">${formatarMoeda(d.valor)}</b>`}<button type="button" class="fut-x" data-fut-del-dep="${f.id}|${d.id}">✕</button></div>`;
+    };
     const pendentes = (f.depositos||[]).filter(d=>!d.descontado);
-    const pendHtml = pendentes.length ? `<div class="fut-pend"><p>Só anotado · toque no círculo quando for descontar do saldo</p>${pendentes.map(linhaChk).join('')}</div>` : '';
-    let hist = '';
-    if(futHistAberto.has(f.id)){
+    const pendHtml = pendentes.length ? `<div class="fut-pend">${pendentes.map(linhaDep).join('')}</div>` : '';
+    let detalhe = '';
+    if(aberto){
+      let form = '';
+      if(fm==='guardar' || fm==='rendimento'){
+        form = `<div class="fut-form"><div class="fut-input-moeda"><span>R$</span><input type="text" inputmode="decimal" class="fut-valor" id="futInput-${f.id}" placeholder="0,00"></div>
+          <button type="button" class="fut-ok" data-fut-confirmar="${f.id}">${fm==='guardar'?'Anotar':'Adicionar'}</button>
+          <button type="button" class="fut-cancel" data-fut-cancelar="1">✕</button></div>`;
+      }
       const linhas = [];
-      (f.depositos||[]).filter(d=>d.descontado).forEach(d=>linhas.push({q:d.quando||'', h:linhaChk(d)}));
+      (f.depositos||[]).filter(d=>d.descontado).forEach(d=>linhas.push({q:d.quando||'', h:linhaDep(d)}));
       (f.rendimentos||[]).forEach(r=>linhas.push({q:r.quando||'', h:`<div class="fut-hist-linha"><span>Rendimento${r.quando?' · '+rotuloDataHora(r.quando).split(',')[0]:''}</span><b class="mais">+ ${formatarMoeda(r.valor)}</b><button type="button" class="fut-x" data-fut-del-rend="${f.id}|${r.id}">✕</button></div>`}));
       futUsos(f).forEach(u=>linhas.push({q:u.mes+'-99', h:`<div class="fut-hist-linha"><span>Usou · ${escF(u.g.categoria)}${u.g.descricao?' ('+escF(u.g.descricao)+')':''} · ${rotuloMesCurto(u.mes)}</span><b class="menos">− ${formatarMoeda(u.g.valor)}</b><span class="fut-x-vazio"></span></div>`}));
-      hist = `<div class="fut-hist">${linhas.sort((a,b)=>String(b.q).localeCompare(String(a.q))).map(l=>l.h).join('') || '<p class="fut-vazio">Nada registrado ainda.</p>'}
-        <div class="fut-hist-acoes"><button type="button" data-fut-acao="${f.id}|nome">Renomear</button><button type="button" class="perigo" data-fut-excluir="${f.id}">Excluir</button></div></div>`;
+      detalhe = `<div class="fut-detalhe">guardado ${formatarMoeda(t.dep)}${t.pend?' · anotado '+formatarMoeda(t.pend):''}${t.rend?' · rendeu '+formatarMoeda(t.rend):''} · usado ${formatarMoeda(t.usado)}</div>
+        <div class="fut-barra"><i style="width:${pct}%"></i></div>
+        <div class="fut-botoes"><button type="button" data-fut-acao="${f.id}|guardar">+ Valor</button><button type="button" data-fut-acao="${f.id}|rendimento">+ Rendimento</button></div>
+        ${form}
+        <div class="fut-hist">${linhas.sort((a,b)=>String(b.q).localeCompare(String(a.q))).map(l=>l.h).join('')}
+          <div class="fut-hist-acoes"><button type="button" class="perigo" data-fut-excluir="${f.id}">Excluir</button></div></div>`;
     }
-    return `<div class="fut-item ${conc?'concluido':''}">
-      <div class="fut-topo"><div class="fut-nome">${escF(f.nome)}</div><div class="fut-saldo ${t.saldo<0?'neg':''}">${formatarMoeda(t.saldo)}</div></div>
-      <div class="fut-detalhe">guardado ${formatarMoeda(t.dep)}${t.pend?' · anotado '+formatarMoeda(t.pend):''}${t.rend?' · rendeu '+formatarMoeda(t.rend):''} · usado ${formatarMoeda(t.usado)}</div>
-      <div class="fut-barra"><i style="width:${pct}%"></i></div>
-      ${conc?'':`<div class="fut-botoes"><button type="button" data-fut-acao="${f.id}|guardar">+ Guardar</button><button type="button" data-fut-acao="${f.id}|rendimento">+ Rendimento</button><button type="button" class="leve" data-fut-hist="${f.id}">${futHistAberto.has(f.id)?'Fechar':'Histórico'}</button></div>`}
-      ${conc?`<div class="fut-botoes"><button type="button" class="leve" data-fut-hist="${f.id}">${futHistAberto.has(f.id)?'Fechar':'Histórico'}</button></div>`:''}
-      ${pendHtml}${form}${hist}
+    return `<div class="fut-item ${conc?'concluido':''} ${aberto?'aberto':''}">
+      <div class="fut-topo">
+        ${editNome ? `<input type="text" class="fut-nome-input" id="futEditInput" maxlength="40" value="${escF(f.nome).replace(/"/g,'')}">` : `<div class="fut-nome fut-toque" data-fut-edit-nome="${f.id}">${escF(f.nome)}</div>`}
+        <div class="fut-saldo ${t.saldo<0?'neg':''}" ${(t.dep===0&&t.pend>0)?'style="opacity:.45;font-size:13px;font-weight:600"':''}>${(t.dep===0&&t.pend>0)?'a guardar':formatarMoeda(t.saldo)}</div>
+        <button type="button" class="fut-chev ${aberto?'on':''}" data-fut-exp="${f.id}" aria-label="Detalhes">⌄</button>
+      </div>
+      ${pendHtml}
+      ${detalhe}
     </div>`;
   }
   function futurosInner(chave){
@@ -5148,11 +5166,26 @@
   function redesenharFuturos(){
     ['p1','p2'].forEach(k=>{ const el=document.getElementById('painelFuturos-'+k); if(el) el.innerHTML = futurosInner(k); });
   }
+  function focarEdicaoFut(){ const i=document.getElementById('futEditInput'); if(i){ i.focus(); i.select(); } }
+  function confirmarEdicaoFut(cancelar){
+    if(!futEdit) return; const ed=futEdit; futEdit=null;
+    const inp=document.getElementById('futEditInput');
+    const f=(estado.futuros||[]).find(x=>x.id===ed.id);
+    if(!cancelar && inp && f){
+      if(ed.tipo==='nome'){ const n=(inp.value||'').trim(); if(n && n!==f.nome){ f.nome=n; renderTudo(); salvar(); return; } }
+      else { const dp=f.depositos.find(x=>x.id===ed.did); const v=paraNumero(inp.value); if(dp && v>0 && Math.abs(v-dp.valor)>0.004){
+        if(dp.descontado && v < dp.valor && (dp.valor-v) > futTotais(f).saldo + FUT_EPS){ pedirConfirmacao('Esse valor já foi usado em gastos; não dá para diminuir tanto.',()=>{}); redesenharFuturos(); return; }
+        dp.valor=v; renderTudo(); salvar(); return; } }
+    }
+    redesenharFuturos();
+  }
+  document.addEventListener('keydown',e=>{ if(e.target && e.target.id==='futEditInput'){ if(e.key==='Enter'){ e.preventDefault(); e.target.blur(); } else if(e.key==='Escape'){ confirmarEdicaoFut(true); } } });
+  document.addEventListener('focusout',e=>{ if(e.target && e.target.id==='futEditInput') setTimeout(()=>confirmarEdicaoFut(false),0); });
   document.addEventListener('input',e=>{ if(e.target.classList && e.target.classList.contains('fut-valor')) e.target.value = saneandoDigitacaoMoeda(e.target.value); });
   document.addEventListener('focusout',e=>{ if(e.target.classList && e.target.classList.contains('fut-valor')) e.target.value = e.target.value ? formatarValorInput(paraNumero(e.target.value)) : ''; });
   document.addEventListener('focusin',e=>{ if(e.target.classList && e.target.classList.contains('fut-valor')) setTimeout(()=>e.target.select(),0); });
   document.addEventListener('click',e=>{
-    const el = e.target.closest('[data-fut-check],[data-fut-modo],[data-fut-aba],[data-fut-novo],[data-fut-criar],[data-fut-acao],[data-fut-confirmar],[data-fut-cancelar],[data-fut-hist],[data-fut-del-dep],[data-fut-del-rend],[data-fut-excluir]');
+    const el = e.target.closest('[data-fut-exp],[data-fut-edit-nome],[data-fut-edit-dep],[data-fut-check],[data-fut-modo],[data-fut-aba],[data-fut-novo],[data-fut-criar],[data-fut-acao],[data-fut-confirmar],[data-fut-cancelar],[data-fut-hist],[data-fut-del-dep],[data-fut-del-rend],[data-fut-excluir]');
     if(!el) return;
     const d = el.dataset;
     if(d.futModo){
@@ -5177,14 +5210,16 @@
     if(d.futConfirmar){
       const f=(estado.futuros||[]).find(x=>x.id===d.futConfirmar); if(!f||!futForm) return;
       const inp=document.getElementById('futInput-'+f.id);
-      if(futForm.tipo==='nome'){ const n=(inp.value||'').trim(); if(!n){ inp.focus(); return; } f.nome=n; }
-      else {
+      {
         const v=paraNumero(inp.value); if(!(v>0)){ inp.focus(); return; }
         if(futForm.tipo==='guardar'){ f.depositos.push({ id:'fd'+Date.now()+Math.random().toString(16).slice(2), mes:estado.mesAtual, valor:v, quando:new Date().toISOString(), descontado:false }); }
         else { f.rendimentos.push({ id:'fr'+Date.now()+Math.random().toString(16).slice(2), valor:v, quando:new Date().toISOString() }); }
       }
       futForm=null; renderTudo(); salvar(); return;
     }
+    if(d.futExp){ futExpandidos.has(d.futExp)?futExpandidos.delete(d.futExp):futExpandidos.add(d.futExp); redesenharFuturos(); return; }
+    if(d.futEditNome){ futEdit={tipo:'nome',id:d.futEditNome}; redesenharFuturos(); focarEdicaoFut(); return; }
+    if(d.futEditDep){ const [fid,did]=d.futEditDep.split('|'); futEdit={tipo:'dep',id:fid,did}; redesenharFuturos(); focarEdicaoFut(); return; }
     if(d.futCheck){
       const [fid,did]=d.futCheck.split('|'); const f=(estado.futuros||[]).find(x=>x.id===fid); const dp=f&&f.depositos.find(x=>x.id===did); if(!dp) return;
       if(dp.descontado){
