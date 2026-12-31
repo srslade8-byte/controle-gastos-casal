@@ -1499,6 +1499,51 @@
   .ae-salvar{color:#fff;background:linear-gradient(145deg,var(--hero-a),var(--hero-b));}
   .aviso-trazido{margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(240,170,60,.16);color:var(--ink);font-size:12.5px;line-height:1.45;}
   .btn-atualizar-trazido{display:block;margin-top:8px;border:none;border-radius:12px;padding:9px 12px;font-family:inherit;font-weight:600;font-size:13px;color:#fff;background:linear-gradient(145deg,var(--hero-a),var(--hero-b));cursor:pointer;}
+
+  .seg-gastos{display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--paper-deep);margin:12px 0 6px;}
+  .seg-gastos button{flex:1;border:none;background:transparent;border-radius:12px;padding:9px 6px;font-family:inherit;font-weight:600;font-size:13px;color:var(--ink-soft);cursor:pointer;transition:all .3s cubic-bezier(.34,1.4,.5,1);}
+  .seg-gastos button.ativa{background:var(--white);color:var(--hero-a);box-shadow:0 6px 14px -8px rgba(60,30,120,.5);}
+  .painel-futuros{display:none;}
+  .card-gastos.modo-futuros .painel-futuros{display:block;animation:abrirSuave .35s ease both;}
+  .card-gastos.modo-futuros > *:not(.seg-gastos):not(.card-titulo):not(.painel-futuros){display:none !important;}
+  .fut-resumo{display:flex;justify-content:space-between;align-items:center;padding:12px 4px 4px;font-size:12.5px;font-weight:600;color:var(--ink-soft);}
+  .fut-resumo b{font-family:'Poppins',sans-serif;font-size:19px;color:var(--ink);}
+  .fut-abas{display:flex;gap:8px;margin:8px 0 10px;}
+  .fut-abas button{flex:1;border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:8px 6px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink-soft);cursor:pointer;}
+  .fut-abas button.ativa{border-color:var(--hero-a);color:var(--hero-a);background:rgba(124,92,191,.1);}
+  .fut-item{background:var(--paper);border-radius:18px;padding:13px 14px;margin-bottom:10px;animation:abrirSuave .35s ease both;}
+  .fut-item.concluido{opacity:.75;}
+  .fut-topo{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+  .fut-nome{font-weight:700;font-size:15px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .fut-saldo{font-family:'Poppins',sans-serif;font-weight:700;font-size:19px;color:var(--hero-a);white-space:nowrap;}
+  .fut-saldo.neg{color:var(--red);}
+  .fut-detalhe{font-size:11.5px;color:var(--ink-soft);margin-top:2px;}
+  .fut-barra{height:6px;border-radius:6px;background:var(--line);margin:9px 0 11px;overflow:hidden;}
+  .fut-barra i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--hero-a),var(--hero-b));transition:width .5s cubic-bezier(.34,1.2,.5,1);}
+  .fut-botoes{display:flex;gap:8px;flex-wrap:wrap;}
+  .fut-botoes button,.fut-ok,.fut-add,.fut-hist-acoes button{border:none;border-radius:12px;padding:9px 12px;font-family:inherit;font-weight:600;font-size:13px;cursor:pointer;color:#fff;background:linear-gradient(145deg,var(--hero-a),var(--hero-b));}
+  .fut-botoes button.leve,.fut-cancel,.fut-hist-acoes button{background:var(--white);color:var(--ink-soft);}
+  .fut-hist-acoes button.perigo{color:var(--red);}
+  .fut-add{width:100%;background:transparent;color:var(--hero-a);border:2px dashed var(--hero-a);padding:12px;margin-top:2px;}
+  .fut-form{display:flex;gap:8px;align-items:center;margin-top:10px;}
+  .fut-form input[type=text],.fut-novo input[type=text]{flex:1;min-width:0;border:1.5px solid transparent;background:var(--white);color:var(--ink);border-radius:13px;padding:11px 13px;font-family:inherit;font-size:14px;width:100%;}
+  .fut-form input:focus,.fut-novo input:focus{outline:none;border-color:var(--accent);}
+  .fut-input-moeda{display:flex;align-items:center;gap:6px;background:var(--white);border-radius:13px;padding:0 12px;flex:1;min-width:0;}
+  .fut-input-moeda span{color:var(--ink-soft);font-size:13px;font-weight:600;}
+  .fut-input-moeda input{border:none !important;background:transparent !important;padding:11px 0 !important;font-weight:600;}
+  .fut-cancel{border:none;border-radius:12px;padding:9px 13px;cursor:pointer;font-size:14px;}
+  .fut-novo{background:var(--paper);border-radius:18px;padding:12px;margin-top:4px;display:flex;flex-direction:column;gap:6px;}
+  .fut-novo label{font-size:12px;font-weight:600;color:var(--ink-soft);margin:4px 2px 0;}
+  .fut-hist{margin-top:10px;border-top:1px solid var(--line);padding-top:6px;}
+  .fut-hist-linha{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:12.5px;color:var(--ink);border-bottom:1px dashed var(--line);}
+  .fut-hist-linha span:first-child{flex:1;min-width:0;}
+  .fut-hist-linha b{font-family:'Poppins',sans-serif;font-size:12.5px;white-space:nowrap;}
+  .fut-hist-linha b.mais{color:var(--green);} .fut-hist-linha b.menos{color:var(--red);}
+  .fut-x{width:24px;height:24px;border-radius:50%;border:none;background:var(--white);color:var(--ink-soft);cursor:pointer;font-size:12px;padding:0;}
+  .fut-x-vazio{width:24px;}
+  .fut-hist-acoes{display:flex;gap:8px;margin-top:10px;}
+  .fut-vazio{text-align:center;color:var(--ink-soft);font-size:12.5px;padding:10px 6px;line-height:1.45;}
+  .card-gastos.modo-futuros .btn-add-topo{display:none;}
 </style>
 </head>
 <body>
@@ -1947,6 +1992,12 @@
       <button type="button" class="pagamento-opcao" data-editar-valor="debito"><span class="pagamento-emoji">💳</span><span>Débito</span></button>
       <button type="button" class="pagamento-opcao" data-editar-valor="credito"><span class="pagamento-emoji">💳</span><span>Crédito</span></button>
       <button type="button" class="pagamento-opcao" data-editar-valor="objetivo"><span class="pagamento-emoji">🎯</span><span>Objetivo</span></button>
+      <button type="button" class="pagamento-opcao" data-editar-valor="futuro"><span class="pagamento-emoji">🗓️</span><span>Gasto futuro</span></button>
+    </div>
+    <div class="campo-parcelas oculto" id="editarFuturoCampo">
+      <label>Usar o dinheiro guardado de qual gasto futuro?</label>
+      <select id="editarFuturoId"></select>
+      <div class="form-erro oculto" id="editarFuturoErro"></div>
     </div>
     <div class="campo-parcelas oculto" id="editarObjetivoCampo">
       <label>Retirar de qual objetivo?</label>
@@ -2003,6 +2054,7 @@
       metas: [],
       layoutResumo: ["renda","entradas","comparativo","categorias","metas","anotacoes","ano","meses"],
       anotacoes: [],
+      futuros: [],
       paleta: "original",
       historicoBackup: [],
       atividades: [],
@@ -2309,7 +2361,28 @@
 
   function totalPessoa(p){ return p.gastos.reduce((s,i)=> i.pago ? s+(Number(i.valor)||0) : s,0); }
   function totalPessoaTudo(p){ return p.gastos.reduce((s,i)=>s+(Number(i.valor)||0),0); }
-  function totalPessoaSaldo(p){ return p.gastos.reduce((s,i)=> (i.pago && !i.origemMeta) ? s+(Number(i.valor)||0) : s,0); }
+  function totalPessoaSaldo(p){ return p.gastos.reduce((s,i)=> (i.pago && !i.origemMeta && !i.origemFuturo) ? s+(Number(i.valor)||0) : s,0); }
+  // ---------- gastos futuros (dinheiro separado pra pagar contas dos próximos dias) ----------
+  const FUT_EPS = 0.004;
+  const r2 = n => Math.round((Number(n)||0)*100)/100;
+  function futurosDaPessoa(k){ return (estado.futuros||[]).filter(f=>f.pessoa===k); }
+  function futUsos(f){
+    const out=[];
+    Object.keys(estado.meses).sort().forEach(m=>['p1','p2'].forEach(k=>{
+      ((estado.meses[m][k]||{}).gastos||[]).forEach(g=>{ if(g.origemFuturo===f.id && (Number(g.valor)||0)>0) out.push({mes:m,k,g}); });
+    }));
+    return out;
+  }
+  function futTotais(f){
+    const dep = (f.depositos||[]).reduce((s,d)=>s+(Number(d.valor)||0),0);
+    const rend = (f.rendimentos||[]).reduce((s,r)=>s+(Number(r.valor)||0),0);
+    const usado = futUsos(f).reduce((s,u)=>s+(Number(u.g.valor)||0),0);
+    return {dep:r2(dep), rend:r2(rend), usado:r2(usado), saldo:r2(dep+rend-usado)};
+  }
+  function futConcluido(f){ const t=futTotais(f); return t.dep>0 && t.saldo<=FUT_EPS; }
+  function futuroDepositosMes(k, m){
+    return (estado.futuros||[]).reduce((s,f)=> f.pessoa!==k ? s : s + (f.depositos||[]).reduce((a,d)=> d.mes===m ? a+(Number(d.valor)||0) : a,0), 0);
+  }
   function rendaPessoa(p){ return (Number(p.salario)||0) + (Number(p.rendaExtra)||0) + (Number(p.saldoTrazido)||0); }
   function sobraPessoaMes(chavePessoa, chaveM){
     const dados = obterMes(chaveM)[chavePessoa];
@@ -2318,7 +2391,7 @@
     return rendaPessoa(dados) - gastos - objetivo;
   }
   function investimentoPessoaMes(chavePessoa, chaveM=estado.mesAtual){
-    return (estado.metas||[]).reduce((s,m)=>{
+    return futuroDepositosMes(chavePessoa, chaveM) + (estado.metas||[]).reduce((s,m)=>{
       const valor = (m.contribuicoes||{})[chaveM];
       if(valor && typeof valor === 'object') return s + (Number(valor[chavePessoa])||0);
       return chavePessoa === 'p1' ? s + (Number(valor)||0) : s;
@@ -2364,6 +2437,10 @@
       case 'objetivo': {
         const meta = (estado.metas||[]).find(m=>m.id===item.origemMeta);
         return {classe:'objetivo', emoji:'🎯', titulo:'Pago com o saldo do objetivo'+(meta?(' "'+meta.nome+'"'):''), texto: meta ? meta.nome : 'Objetivo'};
+      }
+      case 'futuro': {
+        const fu = (estado.futuros||[]).find(f=>f.id===item.origemFuturo);
+        return {classe:'objetivo', emoji:'🗓️', titulo:'Pago com o dinheiro guardado'+(fu?(' para "'+fu.nome+'"'):''), texto: fu ? fu.nome : 'Gasto futuro'};
       }
       default: return null;
     }
@@ -2551,6 +2628,13 @@
     if(!obj.layoutResumo) obj.layoutResumo = ["renda","entradas","comparativo","categorias","metas","ano","meses"];
     if(!obj.layoutResumo.includes("entradas")) obj.layoutResumo.splice(1,0,"entradas");
     if(!Array.isArray(obj.anotacoes)) obj.anotacoes = [];
+    if(!Array.isArray(obj.futuros)) obj.futuros = [];
+    obj.futuros = obj.futuros.filter(f=>f && typeof f==="object").map(f=>({
+      id:String(f.id||("fu"+Math.random().toString(16).slice(2))), pessoa:(f.pessoa==="p2"?"p2":"p1"), nome:String(f.nome||"Gasto futuro"),
+      depositos:(Array.isArray(f.depositos)?f.depositos:[]).map(d=>({id:String(d.id||("fd"+Math.random().toString(16).slice(2))), mes:String(d.mes||""), valor:Number(d.valor)||0, quando:String(d.quando||"")})),
+      rendimentos:(Array.isArray(f.rendimentos)?f.rendimentos:[]).map(r=>({id:String(r.id||("fr"+Math.random().toString(16).slice(2))), valor:Number(r.valor)||0, quando:String(r.quando||"")})),
+      criadoEm:String(f.criadoEm||"")
+    }));
     obj.anotacoes = obj.anotacoes.filter(a=>a && typeof a==="object").map(a=>({ id:String(a.id||("n"+Math.random().toString(16).slice(2))), nome:String(a.nome||""), valor:Number(a.valor)||0, quando:String(a.quando||""), feita:!!a.feita }));
     if(!obj.layoutResumo.includes("anotacoes")){ const i=obj.layoutResumo.indexOf("metas"); obj.layoutResumo.splice(i>=0?i+1:obj.layoutResumo.length,0,"anotacoes"); }
     ["ano","meses"].forEach(id=>{ if(!obj.layoutResumo.includes(id)) obj.layoutResumo.push(id); });
@@ -2852,6 +2936,59 @@
   document.getElementById('fecharModalMeses').onclick = ()=> document.getElementById('modalMeses').classList.add('oculto');
 
   // ---------- construir a aba de uma pessoa ----------
+  const modoGastos = {p1:'gastos', p2:'gastos'};
+  const futAba = {p1:'aconcluir', p2:'aconcluir'};
+  const futNovoAberto = {p1:false, p2:false};
+  let futForm = null;       // {id, tipo:'guardar'|'rendimento'|'nome'}
+  const futHistAberto = new Set();
+  function escF(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function futuroCardHtml(f, chave){
+    const t = futTotais(f), conc = futConcluido(f);
+    const fm = futForm && futForm.id===f.id ? futForm.tipo : null;
+    const total = t.dep + t.rend;
+    const pct = total>0 ? Math.min(100, Math.round(t.usado/total*100)) : 0;
+    let form = '';
+    if(fm==='guardar' || fm==='rendimento'){
+      form = `<div class="fut-form"><div class="fut-input-moeda"><span>R$</span><input type="text" inputmode="decimal" class="fut-valor" id="futInput-${f.id}" placeholder="0,00"></div>
+        <button type="button" class="fut-ok" data-fut-confirmar="${f.id}">${fm==='guardar'?'Guardar':'Adicionar'}</button>
+        <button type="button" class="fut-cancel" data-fut-cancelar="1">✕</button></div>
+        <small class="mini-info">${fm==='guardar'?'Esse valor sai do salário de '+rotuloMes(estado.mesAtual)+'.':'Quanto o cofrinho rendeu. Entra no saldo, sem descontar do salário.'}</small>`;
+    } else if(fm==='nome'){
+      form = `<div class="fut-form"><input type="text" class="fut-nome-input" id="futInput-${f.id}" maxlength="40" value="${escF(f.nome).replace(/"/g,'')}">
+        <button type="button" class="fut-ok" data-fut-confirmar="${f.id}">Salvar</button>
+        <button type="button" class="fut-cancel" data-fut-cancelar="1">✕</button></div>`;
+    }
+    let hist = '';
+    if(futHistAberto.has(f.id)){
+      const linhas = [];
+      (f.depositos||[]).forEach(d=>linhas.push({q:d.quando||'', h:`<div class="fut-hist-linha"><span>Guardou · ${d.mes?rotuloMesCurto(d.mes):''}</span><b class="mais">+ ${formatarMoeda(d.valor)}</b><button type="button" class="fut-x" data-fut-del-dep="${f.id}|${d.id}">✕</button></div>`}));
+      (f.rendimentos||[]).forEach(r=>linhas.push({q:r.quando||'', h:`<div class="fut-hist-linha"><span>Rendimento${r.quando?' · '+rotuloDataHora(r.quando).split(',')[0]:''}</span><b class="mais">+ ${formatarMoeda(r.valor)}</b><button type="button" class="fut-x" data-fut-del-rend="${f.id}|${r.id}">✕</button></div>`}));
+      futUsos(f).forEach(u=>linhas.push({q:u.mes+'-99', h:`<div class="fut-hist-linha"><span>Usou · ${escF(u.g.categoria)}${u.g.descricao?' ('+escF(u.g.descricao)+')':''} · ${rotuloMesCurto(u.mes)}</span><b class="menos">− ${formatarMoeda(u.g.valor)}</b><span class="fut-x-vazio"></span></div>`}));
+      hist = `<div class="fut-hist">${linhas.sort((a,b)=>String(b.q).localeCompare(String(a.q))).map(l=>l.h).join('') || '<p class="fut-vazio">Nada registrado ainda.</p>'}
+        <div class="fut-hist-acoes"><button type="button" data-fut-acao="${f.id}|nome">Renomear</button><button type="button" class="perigo" data-fut-excluir="${f.id}">Excluir</button></div></div>`;
+    }
+    return `<div class="fut-item ${conc?'concluido':''}">
+      <div class="fut-topo"><div class="fut-nome">${escF(f.nome)}</div><div class="fut-saldo ${t.saldo<0?'neg':''}">${formatarMoeda(t.saldo)}</div></div>
+      <div class="fut-detalhe">guardado ${formatarMoeda(t.dep)}${t.rend?' · rendeu '+formatarMoeda(t.rend):''} · usado ${formatarMoeda(t.usado)}</div>
+      <div class="fut-barra"><i style="width:${pct}%"></i></div>
+      ${conc?'':`<div class="fut-botoes"><button type="button" data-fut-acao="${f.id}|guardar">+ Guardar</button><button type="button" data-fut-acao="${f.id}|rendimento">+ Rendimento</button><button type="button" class="leve" data-fut-hist="${f.id}">${futHistAberto.has(f.id)?'Fechar':'Histórico'}</button></div>`}
+      ${conc?`<div class="fut-botoes"><button type="button" class="leve" data-fut-hist="${f.id}">${futHistAberto.has(f.id)?'Fechar':'Histórico'}</button></div>`:''}
+      ${form}${hist}
+    </div>`;
+  }
+  function futurosInner(chave){
+    const todos = futurosDaPessoa(chave);
+    const abertos = todos.filter(f=>!futConcluido(f)), feitos = todos.filter(f=>futConcluido(f));
+    const lista = futAba[chave]==='concluidos' ? feitos : abertos;
+    const totalGuardado = r2(abertos.reduce((s,f)=>s+Math.max(0,futTotais(f).saldo),0));
+    return `<div class="fut-resumo"><span>Guardado pro dia a dia</span><b>${formatarMoeda(totalGuardado)}</b></div>
+      <div class="fut-abas"><button type="button" class="${futAba[chave]!=='concluidos'?'ativa':''}" data-fut-aba="${chave}|aconcluir">A usar (${abertos.length})</button><button type="button" class="${futAba[chave]==='concluidos'?'ativa':''}" data-fut-aba="${chave}|concluidos">Concluídos (${feitos.length})</button></div>
+      ${lista.map(f=>futuroCardHtml(f,chave)).join('') || `<p class="fut-vazio">${futAba[chave]==='concluidos'?'Nenhum concluído ainda.':'Nenhum gasto futuro. Crie um pra separar o dinheiro de uma conta que você vai pagar daqui uns dias.'}</p>`}
+      ${futNovoAberto[chave] ? `<div class="fut-novo"><label>Pra que é esse dinheiro?</label><input type="text" id="futNome-${chave}" maxlength="40" placeholder="Ex: Gasolina, Cartão, Mercado...">
+        <label>Quanto vai guardar agora? (opcional)</label><div class="fut-input-moeda"><span>R$</span><input type="text" inputmode="decimal" class="fut-valor" id="futValor-${chave}" placeholder="0,00"></div>
+        <div class="fut-form"><button type="button" class="fut-ok" data-fut-criar="${chave}">Criar</button><button type="button" class="fut-cancel" data-fut-novo="${chave}">Cancelar</button></div></div>`
+        : `<button type="button" class="fut-add" data-fut-novo="${chave}">+ Novo gasto futuro</button>`}`;
+  }
   function construirAbaPessoa(chave){
     const p = dadosPessoa(chave);
     const nome = estado.nomes[chave];
@@ -2893,10 +3030,15 @@
       </div></div>
     </section>`;
 
-    html += `<section class="card card-gastos">
+    html += `<section class="card card-gastos ${modoGastos[chave]==='futuros'?'modo-futuros':''}">
       <button type="button" class="btn-add-topo" data-abrir-topo="${chave}" aria-label="Adicionar categoria" title="Adicionar categoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
       <p class="card-titulo">Gastos</p>
       <p class="card-sub">Preencha os valores, ou remova uma categoria que você não usa.</p>
+      <div class="seg-gastos">
+        <button type="button" class="${modoGastos[chave]!=='futuros'?'ativa':''}" data-fut-modo="${chave}|gastos">Gastos</button>
+        <button type="button" class="${modoGastos[chave]==='futuros'?'ativa':''}" data-fut-modo="${chave}|futuros">Gastos futuros</button>
+      </div>
+      <div class="painel-futuros" id="painelFuturos-${chave}">${futurosInner(chave)}</div>
       <div class="ficha">`;
 
     if(p.gastos.length === 0){
@@ -2985,6 +3127,7 @@
           <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="debito"><span class="pagamento-emoji">💳</span><span>Débito</span></button>
           <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="credito"><span class="pagamento-emoji">💳</span><span>Crédito</span></button>
           <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="objetivo"><span class="pagamento-emoji">🎯</span><span>Objetivo</span></button>
+          <button type="button" class="pagamento-opcao" data-pagamento-btn="${chave}" data-pagamento-valor="futuro"><span class="pagamento-emoji">🗓️</span><span>Gasto futuro</span></button>
         </div>
         <input type="hidden" id="novoPagamento-${chave}" value="dinheiro">
         <div class="campo-parcelas oculto" id="campoParcelas-${chave}">
@@ -3000,6 +3143,15 @@
           </select>
           <small class="mini-info">O valor sai do saldo guardado nesse objetivo, não do salário do mês — mas o gasto continua contando nos gráficos e no total do mês.</small>
           <div class="form-erro oculto" id="objetivoErro-${chave}"></div>
+        </div>
+        <div class="campo-parcelas oculto" id="campoFuturo-${chave}">
+          <label>Usar o dinheiro guardado de qual gasto futuro?</label>
+          <select id="novoFuturoId-${chave}">
+            <option value="">Selecione...</option>
+            ${futurosDaPessoa(chave).filter(f=>!futConcluido(f)).map(f=>`<option value="${f.id}">${escF(f.nome)} (guardado: ${formatarMoeda(futTotais(f).saldo)})</option>`).join('')}
+          </select>
+          <small class="mini-info">O valor sai do que você guardou nesse gasto futuro, não do salário do mês. Você pode ir tirando aos poucos.</small>
+          <div class="form-erro oculto" id="futuroErro-${chave}"></div>
         </div>
         <div class="form-botoes">
           <button class="btn-cancelar" data-cancelar-form="${chave}">Cancelar</button>
@@ -4232,6 +4384,8 @@
         if(campo) campo.classList.toggle('oculto', valor !== 'credito');
         const campoObj = document.getElementById('campoObjetivo-'+chave);
         if(campoObj) campoObj.classList.toggle('oculto', valor !== 'objetivo');
+        const campoFut = document.getElementById('campoFuturo-'+chave);
+        if(campoFut) campoFut.classList.toggle('oculto', valor !== 'futuro');
         if(valor === 'credito') document.getElementById('novoParcelas-'+chave)?.focus();
         if(valor === 'objetivo') document.getElementById('novoObjetivoId-'+chave)?.focus();
       };
@@ -4255,7 +4409,7 @@
         // gasto fixo/objetivo nunca são parcelados; "até um mês" define sozinho por quantos meses repete
         let quantidade = 1;
         let dividirValor = false;
-        if(pagamento !== 'objetivo' && tipoGasto === 'ate'){
+        if(pagamento !== 'objetivo' && pagamento !== 'futuro' && tipoGasto === 'ate'){
           if(!ateFimSelecionado || ateFimSelecionado < estado.mesAtual){
             document.getElementById('novoAteFim-'+chave)?.focus();
             return;
@@ -4288,6 +4442,18 @@
           }
         }
 
+        let futuroEscolhido = null;
+        if(pagamento === 'futuro'){
+          const erroFutEl = document.getElementById('futuroErro-'+chave);
+          const mostraErro = t=>{ if(erroFutEl){ erroFutEl.textContent=t; erroFutEl.classList.remove('oculto'); } };
+          if(erroFutEl){ erroFutEl.classList.add('oculto'); erroFutEl.textContent=''; }
+          if(tipoGasto === 'fixo' || tipoGasto === 'ate'){ mostraErro('Um gasto pago com dinheiro guardado não pode ser fixo nem repetir por vários meses. Escolha "Somente neste mês".'); return; }
+          futuroEscolhido = (estado.futuros||[]).find(f=>f.id===(document.getElementById('novoFuturoId-'+chave)?.value||''));
+          if(!futuroEscolhido){ mostraErro('Escolha de qual gasto futuro o dinheiro vai sair.'); return; }
+          const disp = futTotais(futuroEscolhido).saldo;
+          if(val > disp + FUT_EPS){ mostraErro(`"${futuroEscolhido.nome}" só tem ${formatarMoeda(disp)} guardado.`); return; }
+        }
+
         const valorParcela = dividirValor ? Math.round((val/quantidade)*100)/100 : val;
         const retiradaId = metaEscolhida ? ('ret-'+Date.now()+Math.random().toString(16).slice(2)) : '';
         const fixoId = tipoGasto === 'fixo' ? 'fixo-'+Date.now()+Math.random().toString(16).slice(2) : '';
@@ -4305,6 +4471,7 @@
             fixo:tipoGasto === 'fixo',
             pagamento:pagamento,
             origemMeta: metaEscolhida ? metaEscolhida.id : '',
+            origemFuturo: futuroEscolhido ? futuroEscolhido.id : '',
             retiradaId: retiradaId,
             fixoId: fixoId,
             ateId: tipoGasto === 'ate' ? ateId : '',
@@ -4584,7 +4751,7 @@
     document.getElementById('buscaFiltros').innerHTML =
       grupo('Período','periodo',[['mes','Este mês'],['todos','Todos os meses']]) +
       grupo('Pessoa','pessoa',[['todos','Todos'],['p1',estado.nomes.p1],['p2',estado.nomes.p2]]) +
-      grupo('Pagamento','pag',[['todos','Todos'],['pix','Pix'],['dinheiro','Dinheiro'],['debito','Débito'],['credito','Crédito'],['objetivo','Objetivo']]) +
+      grupo('Pagamento','pag',[['todos','Todos'],['pix','Pix'],['dinheiro','Dinheiro'],['debito','Débito'],['credito','Crédito'],['objetivo','Objetivo'],['futuro','Gasto futuro']]) +
       grupo('Situação','status',[['todos','Todos'],['pago','Pagos'],['pendente','Pendentes']]);
     document.querySelectorAll('#buscaFiltros [data-bf]').forEach(b=>b.onclick=()=>{ buscaF[b.dataset.bf]=b.dataset.v; renderBuscaFiltros(); renderBuscaResultados(); });
   }
@@ -4917,12 +5084,72 @@
       pedirConfirmacao('Remover a anotação "'+a.nome+'"?',()=>{ estado.anotacoes=estado.anotacoes.filter(x=>x.id!==a.id); renderAnotacoes(); salvar(); });
     });
   })();
+  // ---------- gastos futuros: eventos ----------
+  function redesenharFuturos(){
+    ['p1','p2'].forEach(k=>{ const el=document.getElementById('painelFuturos-'+k); if(el) el.innerHTML = futurosInner(k); });
+  }
+  document.addEventListener('input',e=>{ if(e.target.classList && e.target.classList.contains('fut-valor')) e.target.value = saneandoDigitacaoMoeda(e.target.value); });
+  document.addEventListener('focusout',e=>{ if(e.target.classList && e.target.classList.contains('fut-valor')) e.target.value = e.target.value ? formatarValorInput(paraNumero(e.target.value)) : ''; });
+  document.addEventListener('focusin',e=>{ if(e.target.classList && e.target.classList.contains('fut-valor')) setTimeout(()=>e.target.select(),0); });
+  document.addEventListener('click',e=>{
+    const el = e.target.closest('[data-fut-modo],[data-fut-aba],[data-fut-novo],[data-fut-criar],[data-fut-acao],[data-fut-confirmar],[data-fut-cancelar],[data-fut-hist],[data-fut-del-dep],[data-fut-del-rend],[data-fut-excluir]');
+    if(!el) return;
+    const d = el.dataset;
+    if(d.futModo){
+      const [k,modo] = d.futModo.split('|'); modoGastos[k]=modo;
+      const sec = el.closest('section.card'); if(sec){ sec.classList.toggle('modo-futuros', modo==='futuros'); sec.querySelectorAll('[data-fut-modo]').forEach(b=>b.classList.toggle('ativa', b===el)); }
+      return;
+    }
+    if(d.futAba){ const [k,a]=d.futAba.split('|'); futAba[k]=a; redesenharFuturos(); return; }
+    if(d.futNovo){ futNovoAberto[d.futNovo] = !futNovoAberto[d.futNovo]; redesenharFuturos(); const i=document.getElementById('futNome-'+d.futNovo); if(i) i.focus(); return; }
+    if(d.futCriar){
+      const k=d.futCriar, nome=(document.getElementById('futNome-'+k).value||'').trim(), v=paraNumero(document.getElementById('futValor-'+k).value);
+      if(!nome){ document.getElementById('futNome-'+k).focus(); return; }
+      const f={ id:'fu'+Date.now()+Math.random().toString(16).slice(2), pessoa:k, nome, depositos:[], rendimentos:[], criadoEm:new Date().toISOString() };
+      if(v>0) f.depositos.push({ id:'fd'+Date.now()+Math.random().toString(16).slice(2), mes:estado.mesAtual, valor:v, quando:new Date().toISOString() });
+      if(!Array.isArray(estado.futuros)) estado.futuros=[];
+      estado.futuros.push(f); futNovoAberto[k]=false; futAba[k]='aconcluir';
+      renderTudo(); salvar(); return;
+    }
+    if(d.futAcao){ const [id,tipo]=d.futAcao.split('|'); futForm={id,tipo}; redesenharFuturos(); const i=document.getElementById('futInput-'+id); if(i) i.focus(); return; }
+    if(d.futCancelar){ futForm=null; redesenharFuturos(); return; }
+    if(d.futHist){ futHistAberto.has(d.futHist) ? futHistAberto.delete(d.futHist) : futHistAberto.add(d.futHist); redesenharFuturos(); return; }
+    if(d.futConfirmar){
+      const f=(estado.futuros||[]).find(x=>x.id===d.futConfirmar); if(!f||!futForm) return;
+      const inp=document.getElementById('futInput-'+f.id);
+      if(futForm.tipo==='nome'){ const n=(inp.value||'').trim(); if(!n){ inp.focus(); return; } f.nome=n; }
+      else {
+        const v=paraNumero(inp.value); if(!(v>0)){ inp.focus(); return; }
+        if(futForm.tipo==='guardar'){ f.depositos.push({ id:'fd'+Date.now()+Math.random().toString(16).slice(2), mes:estado.mesAtual, valor:v, quando:new Date().toISOString() }); }
+        else { f.rendimentos.push({ id:'fr'+Date.now()+Math.random().toString(16).slice(2), valor:v, quando:new Date().toISOString() }); }
+      }
+      futForm=null; renderTudo(); salvar(); return;
+    }
+    if(d.futDelDep||d.futDelRend){
+      const [fid,xid]=(d.futDelDep||d.futDelRend).split('|'); const f=(estado.futuros||[]).find(x=>x.id===fid); if(!f) return;
+      pedirConfirmacao(d.futDelDep?'Remover esse valor guardado? O saldo e o salário daquele mês voltam ao que eram.':'Remover esse rendimento?',()=>{
+        if(d.futDelDep) f.depositos=f.depositos.filter(x=>x.id!==xid); else f.rendimentos=f.rendimentos.filter(x=>x.id!==xid);
+        renderTudo(); salvar();
+      }); return;
+    }
+    if(d.futExcluir){
+      const f=(estado.futuros||[]).find(x=>x.id===d.futExcluir); if(!f) return;
+      const usos=futUsos(f).length;
+      pedirConfirmacao('Excluir "'+f.nome+'"?'+(usos?' Os '+usos+' gasto(s) pagos com ele continuam, mas passam a descontar do salário.':'')+' O valor guardado deixa de existir e volta pro salário dos meses em que você guardou.',()=>{
+        Object.keys(estado.meses).forEach(m=>['p1','p2'].forEach(k=>(estado.meses[m][k].gastos||[]).forEach(g=>{ if(g.origemFuturo===f.id){ g.origemFuturo=''; g.pagamento=''; } })));
+        estado.futuros=estado.futuros.filter(x=>x.id!==f.id); futHistAberto.delete(f.id);
+        renderTudo(); salvar();
+      });
+    }
+  });
   // ---------- editar forma de pagamento de um gasto já existente ----------
   document.querySelectorAll('#editarPagamentoGrupo .pagamento-opcao').forEach(btn=>{
     btn.onclick = e=>{
       document.querySelectorAll('#editarPagamentoGrupo .pagamento-opcao').forEach(b=>b.classList.toggle('ativa', b===e.currentTarget));
       document.getElementById('editarObjetivoCampo').classList.toggle('oculto', e.currentTarget.dataset.editarValor !== 'objetivo');
+      document.getElementById('editarFuturoCampo').classList.toggle('oculto', e.currentTarget.dataset.editarValor !== 'futuro');
       document.getElementById('editarObjetivoErro').classList.add('oculto');
+      document.getElementById('editarFuturoErro').classList.add('oculto');
     };
   });
   document.addEventListener('click', e=>{
@@ -4936,6 +5163,10 @@
     const sel = document.getElementById('editarObjetivoId');
     sel.innerHTML = (estado.metas||[]).map(m=>`<option value="${m.id}" ${m.id===item.origemMeta?'selected':''}>${m.nome||'Objetivo'} — ${formatarMoeda(totalGuardadoMeta(m))} guardado</option>`).join('') || '<option value="">Nenhum objetivo criado</option>';
     document.getElementById('editarObjetivoCampo').classList.toggle('oculto', atual!=='objetivo');
+    const selF = document.getElementById('editarFuturoId');
+    selF.innerHTML = futurosDaPessoa(pessoa).filter(f=>f.id===item.origemFuturo || !futConcluido(f)).map(f=>`<option value="${f.id}" ${f.id===item.origemFuturo?'selected':''}>${escF(f.nome)} — ${formatarMoeda(futTotais(f).saldo)} guardado</option>`).join('') || '<option value="">Nenhum gasto futuro criado</option>';
+    document.getElementById('editarFuturoCampo').classList.toggle('oculto', atual!=='futuro');
+    document.getElementById('editarFuturoErro').classList.add('oculto');
     const er = document.getElementById('editarObjetivoErro'); er.classList.add('oculto'); er.textContent='';
     document.getElementById('modalEditarPagamento').classList.remove('oculto');
   });
@@ -4960,7 +5191,19 @@
       }
     }
 
-    if(novoPagamento === 'objetivo'){
+    if(novoPagamento === 'futuro'){
+      const fErro = document.getElementById('editarFuturoErro');
+      const fu = (estado.futuros||[]).find(f=>f.id===document.getElementById('editarFuturoId').value);
+      if(!fu){ fErro.textContent='Escolha de qual gasto futuro o dinheiro vai sair.'; fErro.classList.remove('oculto'); return; }
+      if(item.fixo || item.ateId){ fErro.textContent='Gasto fixo ou repetido não pode usar o dinheiro guardado.'; fErro.classList.remove('oculto'); return; }
+      const tF = futTotais(fu);
+      const jaUsado = item.origemFuturo===fu.id ? (Number(item.valor)||0) : 0;
+      if((Number(item.valor)||0) > tF.saldo + jaUsado + FUT_EPS){ fErro.textContent=`"${fu.nome}" só tem ${formatarMoeda(tF.saldo + jaUsado)} guardado.`; fErro.classList.remove('oculto'); return; }
+      estornarRetiradaAtual();
+      item.origemMeta=''; item.retiradaId='';
+      item.origemFuturo = fu.id;
+    } else if(novoPagamento === 'objetivo'){
+      item.origemFuturo = '';
       const metaId = document.getElementById('editarObjetivoId').value;
       const meta = (estado.metas||[]).find(m=>m.id===metaId);
       if(!meta){ erroEl.textContent = 'Escolha de qual objetivo o dinheiro vai sair.'; erroEl.classList.remove('oculto'); return; }
@@ -4981,6 +5224,7 @@
       estornarRetiradaAtual();
       item.origemMeta = '';
       item.retiradaId = '';
+      item.origemFuturo = '';
     }
     item.pagamento = novoPagamento;
     editandoPagamento = null;
